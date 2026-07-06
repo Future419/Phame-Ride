@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Safety Center</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="safety-center.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>Safety Center</h1>
+      <button class="help-btn" id="helpBtn">
+        <i class="fas fa-question-circle"></i>
+      </button>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search safety topics...">
+        <button class="clear-search" id="clearSearchBtn"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-container" id="contentContainer">
+
+      <!-- Safety Status Card -->
+      <section class="status-card">
+        <div class="status-header">
+          <span class="status-dot protected"></span>
+          <span class="status-title">Protected</span>
+          <span class="status-update">Updated just now</span>
+        </div>
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="label">Verification</span>
+            <span class="value verified"><i class="fas fa-check-circle"></i> Verified</span>
+          </div>
+          <div class="status-item">
+            <span class="label">Emergency Contacts</span>
+            <span class="value" id="contactCount">3 Saved</span>
+          </div>
+          <div class="status-item">
+            <span class="label">Safety Reports</span>
+            <span class="value" id="reportCount">0 Open Reports</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency SOS Section -->
+      <section class="sos-section">
+        <button class="sos-btn" id="sosBtn">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div class="sos-content">
+            <span class="sos-title">EMERGENCY SOS</span>
+            <span class="sos-sub">Use only during emergencies</span>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </section>
+
+      <!-- Emergency Contacts -->
+      <section class="section-card">
+        <div class="section-header">
+          <h3><i class="fas fa-user-shield"></i> Emergency & Trusted Contacts</h3>
+          <button class="add-btn" id="addContactBtn"><i class="fas fa-plus"></i> Add</button>
+        </div>
+        <p class="section-description">Contacts that receive your trip details and emergency alerts.</p>
+        <div class="contacts-list" id="contactsList">
+          <!-- Dynamic contacts -->
+        </div>
+      </section>
+
+      <!-- Trip Sharing -->
+      <section class="section-card">
+        <h3><i class="fas fa-share-alt"></i> Live Trip Sharing</h3>
+        <p class="section-description">Share your active trip with trusted contacts.</p>
+        <div class="sharing-actions">
+          <button class="share-btn primary" id="shareTripBtn">
+            <i class="fas fa-share-alt"></i> Share Current Trip
+          </button>
+          <div class="share-links">
+            <button class="share-link-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <button class="share-link-btn sms"><i class="fas fa-sms"></i> SMS</button>
+            <button class="share-link-btn copy"><i class="fas fa-copy"></i> Copy Link</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Safety Reporting -->
+      <section class="section-card">
+        <h3><i class="fas fa-flag"></i> Report an Issue</h3>
+        <div class="report-grid">
+          <button class="report-card" data-report="rider">
+            <i class="fas fa-motorcycle"></i>
+            <span>Report Rider</span>
+          </button>
+          <button class="report-card" data-report="passenger">
+            <i class="fas fa-user"></i>
+            <span>Report Passenger</span>
+          </button>
+          <button class="report-card" data-report="safety">
+            <i class="fas fa-shield-alt"></i>
+            <span>Safety Concern</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Safety Tips -->
+      <section class="section-card">
+        <h3><i class="fas fa-lightbulb"></i> Safety Tips</h3>
+        <div class="tips-list">
+          <div class="tip-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Verify rider details before boarding</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Share trips with trusted contacts</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Meet in visible, well-lit locations</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Keep emergency contacts updated</span>
+          </div>
+          <div class="tip-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Contact support if something feels unsafe</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Safety Activity -->
+      <section class="section-card">
+        <h3><i class="fas fa-history"></i> Recent Safety Activity</h3>
+        <div class="activity-list" id="activityList">
+          <!-- Dynamic activity -->
+        </div>
+      </section>
+
+      <!-- PHAME Support -->
+      <section class="section-card">
+        <h3><i class="fas fa-headset"></i> PHAME Support</h3>
+        <div class="support-grid">
+          <button class="support-btn" id="callSupportBtn"><i class="fas fa-phone-alt"></i> Call Support</button>
+          <button class="support-btn" id="emailSupportBtn"><i class="fas fa-envelope"></i> Email Support</button>
+        </div>
+      </section>
+
+      <!-- Verification Center -->
+      <section class="section-card">
+        <h3><i class="fas fa-id-card"></i> Verification Center</h3>
+        <div class="verification-status" id="verificationStatus">
+          <div class="verification-badge verified">
+            <i class="fas fa-check-circle"></i>
+            <span>Verified</span>
+          </div>
+          <p class="verification-text">Your identity is verified. You can access all PHAME features.</p>
+          <button class="verify-link-btn" id="viewVerificationBtn">View Verification →</button>
+        </div>
+      </section>
+
+      <!-- Location Sharing Settings -->
+      <section class="section-card">
+        <h3><i class="fas fa-location-dot"></i> Location Sharing Settings</h3>
+        <div class="settings-list">
+          <div class="setting-item">
+            <div>
+              <span class="setting-label">Allow Trip Sharing</span>
+              <span class="setting-desc">Share your live trip location</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tripSharingToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <span class="setting-label">Emergency Location Sharing</span>
+              <span class="setting-desc">Share location during emergencies</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="emergencyLocationToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <div>
+              <span class="setting-label">SOS Location Access</span>
+              <span class="setting-desc">Allow SOS to access location</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="sosLocationToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Security -->
+      <section class="section-card">
+        <h3><i class="fas fa-lock"></i> Privacy & Security</h3>
+        <div class="security-grid">
+          <div class="security-item">
+            <i class="fas fa-user-lock"></i>
+            <span>Secure Account</span>
+          </div>
+          <div class="security-item">
+            <i class="fas fa-shield-halved"></i>
+            <span>Data Protection</span>
+          </div>
+          <div class="security-item">
+            <i class="fas fa-map-pin"></i>
+            <span>Location Security</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SOS Confirmation Modal -->
+    <div class="modal" id="sosModal">
+      <div class="modal-content sos-modal-content">
+        <div class="modal-header">
+          <h3>🚨 Emergency SOS</h3>
+          <button class="close-modal" id="closeSosModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="sos-warning">Use this feature only in genuine emergencies.</p>
+          <div class="sos-actions">
+            <button class="sos-action-btn emergency-contact" id="sosEmergencyContact">
+              <i class="fas fa-user-friends"></i>
+              <div>
+                <strong>Call Emergency Contact</strong>
+                <span>Alert your saved contact</span>
+              </div>
+            </button>
+            <button class="sos-action-btn phame-support" id="sosSupport">
+              <i class="fas fa-headset"></i>
+              <div>
+                <strong>Call PHAME Support</strong>
+                <span>Get immediate assistance</span>
+              </div>
+            </button>
+            <button class="sos-action-btn location-share" id="sosShareLocation">
+              <i class="fas fa-location-dot"></i>
+              <div>
+                <strong>Share Live Location</strong>
+                <span>Share with emergency contacts</span>
+              </div>
+            </button>
+            <button class="sos-action-btn emergency-alert" id="sosEmergencyAlert">
+              <i class="fas fa-bell"></i>
+              <div>
+                <strong>Activate Emergency Alert</strong>
+                <span>Notify all contacts and support</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelSosBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div class="modal" id="addContactModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Add Emergency Contact</h3>
+          <button class="close-modal" id="closeContactModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="contactName" placeholder="Enter contact name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="contactPhone" placeholder="+233 XX XXX XXXX">
+          </div>
+          <div class="form-group">
+            <label>Relationship</label>
+            <select id="contactRelationship">
+              <option value="Mother">Mother</option>
+              <option value="Father">Father</option>
+              <option value="Spouse">Spouse</option>
+              <option value="Sibling">Sibling</option>
+              <option value="Friend">Friend</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelContactBtn">Cancel</button>
+          <button class="modal-btn save-btn" id="saveContactBtn">Add Contact</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal" id="reportModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="reportModalTitle">Report Issue</h3>
+          <button class="close-modal" id="closeReportModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="reportCategory" readonly>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="reportDescription" placeholder="Describe the issue in detail..." rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Photo (Optional)</label>
+            <div class="upload-zone" id="reportUpload">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Tap to upload photo</p>
+              <input type="file" accept="image/*">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="reportLocation" placeholder="Where did this happen?">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelReportBtn">Cancel</button>
+          <button class="modal-btn save-btn" id="submitReportBtn">Submit Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip Sharing Modal -->
+    <div class="modal" id="shareTripModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Share Trip</h3>
+          <button class="close-modal" id="closeShareTripModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="share-info">Share your live trip location with trusted contacts.</p>
+          <div class="share-link-container">
+            <input type="text" id="shareLinkInput" readonly value="https://phame.app/trip/TRK-2026-0001">
+            <button id="copyShareLinkBtn"><i class="fas fa-copy"></i></button>
+          </div>
+          <div class="share-options">
+            <button class="share-option-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <button class="share-option-btn sms"><i class="fas fa-sms"></i> SMS</button>
+            <button class="share-option-btn telegram"><i class="fab fa-telegram"></i> Telegram</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="closeShareTripFooter">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="safety-center.js"></script>
+</body>
+</html>

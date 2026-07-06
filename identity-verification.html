@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Identity Verification</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="identity-verification.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>Identity Verification</h1>
+      <button class="help-btn" id="helpBtn">
+        <i class="fas fa-question-circle"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content-container">
+
+      <!-- Verification Status Card -->
+      <section class="status-card" id="statusCard">
+        <div class="status-badge" id="statusBadge">
+          <i class="fas fa-exclamation-triangle" id="statusIcon"></i>
+          <span id="statusText">Not Verified</span>
+        </div>
+        <p id="statusMessage">You need to verify your identity to access all PHAME features.</p>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="benefits-section">
+        <h3>Why Verify?</h3>
+        <div class="benefits-grid">
+          <div class="benefit-item"><i class="fas fa-moon"></i><span>Night rides</span></div>
+          <div class="benefit-item"><i class="fas fa-road"></i><span>Long-distance rides</span></div>
+          <div class="benefit-item"><i class="fas fa-shield-alt"></i><span>Improved safety</span></div>
+          <div class="benefit-item"><i class="fas fa-headset"></i><span>Faster support</span></div>
+          <div class="benefit-item"><i class="fas fa-check-circle"></i><span>Trusted account</span></div>
+        </div>
+      </section>
+
+      <!-- Verification Form -->
+      <form id="verificationForm" class="verification-form">
+
+        <!-- Document Type -->
+        <div class="form-group">
+          <label>Select Identification Type <span class="required">*</span></label>
+          <div class="select-wrapper">
+            <select id="docType" required>
+              <option value="">Select ID type</option>
+              <option value="ghana_card">🇬🇭 Ghana Card</option>
+              <option value="voter_id">🗳 Voter ID Card</option>
+              <option value="passport">📘 Passport</option>
+              <option value="drivers_license">🪪 Driver's License</option>
+            </select>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="error-message" id="docTypeError"></div>
+        </div>
+
+        <!-- Document Front -->
+        <div class="form-group upload-group">
+          <label>Upload Front Side <span class="required">*</span></label>
+          <div class="upload-zone" id="frontUpload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Tap to upload front side</p>
+            <span>JPG, PNG, WEBP (max 10MB)</span>
+            <input type="file" id="frontInput" accept="image/*" capture="environment">
+          </div>
+          <div class="preview-container" id="frontPreview" style="display: none;">
+            <img id="frontImage" src="" alt="Front side">
+            <button type="button" class="remove-image" data-target="front"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="upload-actions">
+            <button type="button" class="upload-btn camera-btn" data-target="front"><i class="fas fa-camera"></i> Camera</button>
+            <button type="button" class="upload-btn gallery-btn" data-target="front"><i class="fas fa-images"></i> Gallery</button>
+          </div>
+          <div class="error-message" id="frontError"></div>
+        </div>
+
+        <!-- Document Back -->
+        <div class="form-group upload-group">
+          <label>Upload Back Side <span class="required">*</span></label>
+          <div class="upload-zone" id="backUpload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Tap to upload back side</p>
+            <span>JPG, PNG, WEBP (max 10MB)</span>
+            <input type="file" id="backInput" accept="image/*" capture="environment">
+          </div>
+          <div class="preview-container" id="backPreview" style="display: none;">
+            <img id="backImage" src="" alt="Back side">
+            <button type="button" class="remove-image" data-target="back"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="upload-actions">
+            <button type="button" class="upload-btn camera-btn" data-target="back"><i class="fas fa-camera"></i> Camera</button>
+            <button type="button" class="upload-btn gallery-btn" data-target="back"><i class="fas fa-images"></i> Gallery</button>
+          </div>
+          <div class="error-message" id="backError"></div>
+        </div>
+
+        <!-- Live Selfie -->
+        <div class="form-group upload-group">
+          <label>Live Selfie Check <span class="required">*</span></label>
+          <div class="selfie-guide">
+            <div class="guide-item"><i class="fas fa-check-circle"></i> Remove sunglasses</div>
+            <div class="guide-item"><i class="fas fa-check-circle"></i> Face camera directly</div>
+            <div class="guide-item"><i class="fas fa-check-circle"></i> Ensure good lighting</div>
+          </div>
+          <div class="upload-zone" id="selfieUpload">
+            <i class="fas fa-user-circle"></i>
+            <p>Tap to take live selfie</p>
+            <span>Face must be clearly visible</span>
+            <input type="file" id="selfieInput" accept="image/*" capture="user">
+          </div>
+          <div class="preview-container" id="selfiePreview" style="display: none;">
+            <img id="selfieImage" src="" alt="Selfie">
+            <button type="button" class="remove-image" data-target="selfie"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="selfieError"></div>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="form-group upload-group">
+          <label>Profile Picture <span class="required">*</span></label>
+          <div class="upload-zone" id="profileUpload">
+            <i class="fas fa-user"></i>
+            <p>Tap to upload profile photo</p>
+            <span>Clear face photo recommended</span>
+            <input type="file" id="profileInput" accept="image/*">
+          </div>
+          <div class="preview-container" id="profilePreview" style="display: none;">
+            <img id="profileImage" src="" alt="Profile">
+            <button type="button" class="remove-image" data-target="profile"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="profileError"></div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+          <h4>Verification Checklist</h4>
+          <div class="checklist-item" id="checkDocType">
+            <i class="far fa-circle"></i>
+            <span>Document type selected</span>
+          </div>
+          <div class="checklist-item" id="checkFront">
+            <i class="far fa-circle"></i>
+            <span>Front image uploaded</span>
+          </div>
+          <div class="checklist-item" id="checkBack">
+            <i class="far fa-circle"></i>
+            <span>Back image uploaded</span>
+          </div>
+          <div class="checklist-item" id="checkSelfie">
+            <i class="far fa-circle"></i>
+            <span>Live selfie completed</span>
+          </div>
+          <div class="checklist-item" id="checkProfile">
+            <i class="far fa-circle"></i>
+            <span>Profile photo uploaded</span>
+          </div>
+        </div>
+
+        <!-- Privacy Notice -->
+        <div class="privacy-notice">
+          <i class="fas fa-lock"></i>
+          <p>Your documents are securely stored and used only for identity verification and safety purposes.</p>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+          <span class="btn-text">Submit Verification</span>
+          <span class="btn-loader" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Submitting...</span>
+        </button>
+      </form>
+
+      <!-- Success State -->
+      <div class="success-state" id="successState" style="display: none;">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Verification Submitted</h2>
+        <p>Your verification has been submitted successfully and is awaiting review.</p>
+        <div class="eta-info">
+          <i class="fas fa-clock"></i>
+          <span>Estimated review time: 24 - 72 hours</span>
+        </div>
+        <button class="back-dashboard-btn" id="backDashboardBtn">Back to Dashboard</button>
+      </div>
+
+      <!-- Rejected State -->
+      <div class="rejected-state" id="rejectedState" style="display: none;">
+        <div class="rejected-icon"><i class="fas fa-times-circle"></i></div>
+        <h2>Verification Rejected</h2>
+        <div class="rejection-reason" id="rejectionReason">
+          <p>Your verification was rejected due to:</p>
+          <ul>
+            <li id="reason1">Blurry document image</li>
+          </ul>
+        </div>
+        <button class="resubmit-btn" id="resubmitBtn">Resubmit Verification</button>
+      </div>
+
+      <!-- Pending State -->
+      <div class="pending-state" id="pendingState" style="display: none;">
+        <div class="pending-icon"><i class="fas fa-clock"></i></div>
+        <h2>Verification Pending</h2>
+        <p>Your verification is currently being reviewed by our team.</p>
+        <div class="eta-info">
+          <i class="fas fa-clock"></i>
+          <span>Estimated completion: 24 - 72 hours</span>
+        </div>
+        <button class="back-dashboard-btn" id="pendingBackBtn">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="identity-verification.js"></script>
+</body>
+</html>

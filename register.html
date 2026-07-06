@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PHAME — Create Account | Ride. Send. Move.</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- LEFT SIDE: Branding & Illustration -->
+    <div class="split-left">
+      <div class="left-content">
+        <div class="logo-area">
+          <div class="logo">PH<span>AME</span></div>
+          <p class="slogan">Ride. Send. Move.</p>
+        </div>
+        <div class="hero-text">
+          <h1>Join PHAME Today</h1>
+          <p>Create your account and start booking rides or sending parcels instantly.</p>
+        </div>
+        <div class="illustration-area">
+          <div class="ill-card">
+            <div class="floating-icon icon-1"><i class="fas fa-user-plus"></i></div>
+            <div class="floating-icon icon-2"><i class="fas fa-motorcycle"></i></div>
+            <div class="floating-icon icon-3"><i class="fas fa-box"></i></div>
+            <div class="route-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gradient"></div>
+    </div>
+
+    <!-- RIGHT SIDE: Glassmorphism Registration Card -->
+    <div class="split-right">
+      <div class="register-card glass-card" id="registerCard">
+        <div class="card-header">
+          <div class="badge">Get Started</div>
+          <h2>Create an account</h2>
+          <p>Join thousands of happy riders &amp; senders</p>
+        </div>
+
+        <!-- Multi-step form container -->
+        <div class="steps-indicator">
+          <div class="step-indicator active" data-step="1">1</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" data-step="2">2</div>
+        </div>
+
+        <!-- Step 1: Personal Information -->
+        <form id="step1Form" class="register-form step-form active-step" data-step="1" novalidate>
+          <div class="input-group">
+            <label for="fullname">Full Name</label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-user input-icon-left"></i>
+              <input type="text" id="fullname" name="fullname" placeholder="Kwame Nkrumah" autocomplete="name">
+            </div>
+            <div class="error-message" id="fullnameError"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <div class="phone-input-wrapper">
+              <div class="country-code">
+                <span>+233</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="input-icon-wrapper">
+                <i class="fas fa-phone-alt input-icon-left"></i>
+                <input type="tel" id="phone" name="phone" placeholder="501234567" autocomplete="tel">
+              </div>
+            </div>
+            <div class="error-message" id="phoneError"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email Address <span class="optional">(Optional)</span></label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-envelope input-icon-left"></i>
+              <input type="email" id="email" name="email" placeholder="hello@example.com" autocomplete="email">
+            </div>
+            <div class="error-message" id="emailError"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="reg-password">Password</label>
+            <div class="input-icon-wrapper password-wrapper">
+              <i class="fas fa-lock input-icon-left"></i>
+              <input type="password" id="reg-password" name="password" placeholder="Create a strong password">
+              <button type="button" class="toggle-password" data-target="reg-password" aria-label="Show password">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-bar"><div class="strength-fill"></div></div>
+              <span class="strength-text">Weak</span>
+            </div>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm Password</label>
+            <div class="input-icon-wrapper password-wrapper">
+              <i class="fas fa-check-circle input-icon-left"></i>
+              <input type="password" id="confirm-password" name="confirm_password" placeholder="Confirm your password">
+              <button type="button" class="toggle-password" data-target="confirm-password" aria-label="Show password">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+            </div>
+            <div class="error-message" id="confirmError"></div>
+          </div>
+
+          <div class="checkbox-group">
+            <label class="checkbox-container">
+              <input type="checkbox" id="termsCheckbox">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">I agree to the <a href="#" id="termsLink">Terms & Conditions</a> and <a href="#" id="privacyLink">Privacy Policy</a></span>
+            </label>
+            <div class="error-message" id="termsError"></div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-next" id="nextToOtpBtn">
+            <span class="btn-text">Continue <i class="fas fa-arrow-right"></i></span>
+          </button>
+        </form>
+
+        <!-- Step 2: OTP Verification -->
+        <form id="step2Form" class="register-form step-form" data-step="2" novalidate>
+          <div class="otp-info">
+            <i class="fas fa-shield-alt"></i>
+            <p>We've sent a verification code to <strong id="displayPhone">+233 XXXXXXXX</strong></p>
+          </div>
+
+          <div class="input-group">
+            <label for="otpCode">Verification Code</label>
+            <div class="input-icon-wrapper">
+              <i class="fas fa-key input-icon-left"></i>
+              <input type="text" id="otpCode" name="otp" placeholder="Enter 6-digit code" maxlength="6" autocomplete="one-time-code">
+            </div>
+            <div class="error-message" id="otpError"></div>
+          </div>
+
+          <div class="resend-area">
+            <button type="button" id="resendOtpBtn" class="resend-btn">Resend Code</button>
+            <span class="resend-timer" id="resendTimer">60s</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="backToStep1" class="btn-outline">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button type="submit" id="verifyOtpBtn" class="btn-primary">
+              <span class="btn-text">Verify & Create Account</span>
+              <span class="btn-loader" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Verifying...</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Global Message Container -->
+        <div id="formMessage" class="form-message" style="display: none;"></div>
+
+        <!-- Footer Links -->
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html" id="loginLink">Login</a></p>
+          <p class="home-link"><a href="/" id="homeLink"><i class="fas fa-arrow-left"></i> Return to Home</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal (Demo) -->
+  <div id="successModal" class="demo-modal">
+    <div class="demo-modal-content">
+      <span class="close-modal">&times;</span>
+      <i class="fas fa-check-circle"></i>
+      <h3>Registration Successful!</h3>
+      <p>Your account has been created. Redirecting to dashboard...</p>
+      <button class="modal-btn">Continue</button>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>

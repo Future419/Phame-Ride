@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Choose Delivery Vehicle</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="send-vehicle-selection.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Choose Delivery Vehicle</h1>
+      <button class="nav-support-btn" id="supportBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <div class="content-container">
+      <!-- Delivery Summary Card -->
+      <div class="summary-card">
+        <div class="summary-route">
+          <div class="summary-point">
+            <i class="fas fa-circle pickup-dot"></i>
+            <span id="pickupAddress">Loading pickup...</span>
+          </div>
+          <div class="summary-line"></div>
+          <div class="summary-point">
+            <i class="fas fa-box dest-dot"></i>
+            <span id="deliveryAddress">Loading delivery...</span>
+          </div>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-item">
+            <i class="fas fa-road"></i>
+            <span id="distanceText">—</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-clock"></i>
+            <span id="durationText">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Delivery Vehicles -->
+      <div class="vehicles-section">
+        <div class="section-header">
+          <h3>Choose Delivery Option</h3>
+          <span class="vehicle-count" id="vehicleCount">0 vehicles</span>
+        </div>
+        <div class="vehicles-list" id="vehiclesList">
+          <!-- Dynamic vehicle cards -->
+          <div class="loading-skeleton">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Notice -->
+      <div class="delivery-notice">
+        <i class="fas fa-info-circle"></i>
+        <div>
+          <strong>Delivery Confirmation</strong>
+          <p id="confirmationText">Receiver's name and phone number confirmed on parcel ✓</p>
+        </div>
+      </div>
+
+      <!-- Delivery Note Preview -->
+      <div class="note-preview" id="notePreview">
+        <h4>Delivery Note</h4>
+        <p id="deliveryNoteText">No delivery note provided</p>
+        <button class="edit-note-btn" id="editNoteBtn">
+          <i class="fas fa-pen"></i> Edit
+        </button>
+      </div>
+
+      <!-- Edit Note Modal -->
+      <div class="note-modal" id="noteModal">
+        <div class="note-modal-content">
+          <h3>Edit Delivery Note</h3>
+          <input type="text" id="noteInput" placeholder="e.g., Call receiver before delivery" value="">
+          <div class="note-actions">
+            <button class="save-note" id="saveNoteBtn">Save</button>
+            <button class="cancel-note" id="cancelNoteBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Section -->
+      <div class="payment-section">
+        <h3>Payment Method</h3>
+        <div class="payment-options">
+          <div class="payment-option selected" data-payment="cash">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Cash</span>
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="payment-option" data-payment="mobile_money">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobile Money</span>
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Features -->
+      <div class="safety-features">
+        <div class="safety-item">
+          <i class="fas fa-user-check"></i>
+          <span>Verified Riders</span>
+        </div>
+        <div class="safety-item">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Live Parcel Tracking</span>
+        </div>
+        <div class="safety-item">
+          <i class="fas fa-bell"></i>
+          <span>Delivery Notifications</span>
+        </div>
+        <div class="safety-item">
+          <i class="fas fa-headset"></i>
+          <span>Support Assistance</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Request Button -->
+    <div class="request-button-container">
+      <button class="request-btn" id="requestBtn" disabled>
+        <span class="request-text">Request Delivery</span>
+        <span class="request-fare" id="requestFare">—</span>
+      </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry" async defer></script>
+  <script src="send-vehicle-selection.js"></script>
+</body>
+</html>

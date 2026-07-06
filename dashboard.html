@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PHAME Dashboard | Ride. Send. Move.</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Leaflet CSS for OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="dashboard-header">
+        <div class="header-top">
+          <div class="user-info">
+            <div class="user-avatar">
+              <img src="https://ui-avatars.com/api/?name=Fred+Mensah&background=5B21B6&color=fff&bold=true&size=80&length=2" alt="Profile">
+              <span class="online-dot"></span>
+            </div>
+            <div class="welcome-text">
+              <span class="greeting" id="greetingText">Good Morning</span>
+              <h2>Fred Mensah</h2>
+              <div class="verification-badge" id="verificationBadge">
+                <i class="fas fa-check-circle"></i> Verified
+              </div>
+            </div>
+          </div>
+          <button class="icon-btn notification-btn" id="notificationBtn">
+            <i class="fas fa-bell"></i>
+            <span class="badge" id="notificationBadge">2</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Small Map Preview -->
+      <section class="map-preview-section">
+        <div class="map-container" id="mapContainer">
+          <div id="previewMap"></div>
+          <div class="map-attribution">Live location · Nearby riders</div>
+        </div>
+      </section>
+
+      <!-- Services Section - Large Clickable Cards -->
+      <section class="services-section">
+        <div class="services-grid">
+          <div class="service-card ride-service" data-service="ride">
+            <div class="service-icon-wrapper">
+              <div class="service-icon">
+                <i class="fas fa-motorcycle"></i>
+              </div>
+            </div>
+            <h3>PHAME RIDES</h3>
+            <p>Book rides quickly and safely</p>
+            <div class="card-overlay">
+              <span>Get a ride <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="service-card send-service" data-service="send">
+            <div class="service-icon-wrapper">
+              <div class="service-icon">
+                <i class="fas fa-box"></i>
+              </div>
+            </div>
+            <h3>PHAME SEND</h3>
+            <p>Send parcels and packages</p>
+            <div class="card-overlay">
+              <span>Send now <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="service-card safety-service" data-service="safety">
+            <div class="service-icon-wrapper">
+              <div class="service-icon">
+                <i class="fas fa-shield-heart"></i>
+              </div>
+            </div>
+            <h3>Safety Center</h3>
+            <p>Emergency help and safety tools</p>
+            <div class="card-overlay">
+              <span>Learn more <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <div class="section-header">
+          <h3>Recent Activity</h3>
+          <button class="see-all-btn" id="seeAllActivity">See all</button>
+        </div>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fas fa-motorcycle"></i></div>
+            <div class="activity-details">
+              <h4>Bechem Market → Presbyterian Junction</h4>
+              <div class="activity-meta">
+                <span class="status completed">Completed</span>
+                <span class="date">12 June 2026</span>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fas fa-box"></i></div>
+            <div class="activity-details">
+              <h4>Package: Accra Mall → East Legon</h4>
+              <div class="activity-meta">
+                <span class="status delivered">Delivered</span>
+                <span class="date">10 June 2026</span>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fas fa-motorcycle"></i></div>
+            <div class="activity-details">
+              <h4>Circle → Madina Estate</h4>
+              <div class="activity-meta">
+                <span class="status completed">Completed</span>
+                <span class="date">8 June 2026</span>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verification Card (Conditional - shown if not verified) -->
+      <div class="verification-card" id="verificationCard" style="display: none;">
+        <div class="verification-content">
+          <i class="fas fa-exclamation-triangle"></i>
+          <div class="verification-text">
+            <h4>Verify your identity</h4>
+            <p>Unlock night rides and long-distance trips</p>
+          </div>
+          <button class="verify-btn" id="verifyNowBtn">Verify Now</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions Grid -->
+      <section class="quick-actions">
+        <div class="section-header">
+          <h3>Quick Actions</h3>
+        </div>
+        <div class="actions-grid">
+          <div class="action-card" data-action="ride-history">
+            <i class="fas fa-clock"></i>
+            <span>Ride History</span>
+          </div>
+          <div class="action-card" data-action="delivery-history">
+            <i class="fas fa-box"></i>
+            <span>Delivery History</span>
+          </div>
+          <div class="action-card" data-action="reports">
+            <i class="fas fa-flag"></i>
+            <span>Reports</span>
+          </div>
+          <div class="action-card" data-action="profile">
+            <i class="fas fa-user-circle"></i>
+            <span>Profile</span>
+          </div>
+          <div class="action-card" data-action="support">
+            <i class="fas fa-headset"></i>
+            <span>Support</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active" data-nav="home">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item" data-nav="activity">
+        <i class="fas fa-list-ul"></i>
+        <span>Activity</span>
+      </a>
+      <a href="#" class="nav-item" data-nav="notifications">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+      </a>
+      <a href="#" class="nav-item" data-nav="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <!-- Notification Panel (Slide-out) -->
+    <div class="notification-panel" id="notificationPanel">
+      <div class="panel-header">
+        <h3>Notifications</h3>
+        <button class="close-panel" id="closePanelBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="notifications-list">
+        <div class="notification-item unread">
+          <i class="fas fa-tag"></i>
+          <div><strong>Weekend Discount!</strong><p>20% off on all rides this weekend</p><small>2 hours ago</small></div>
+        </div>
+        <div class="notification-item unread">
+          <i class="fas fa-shield-alt"></i>
+          <div><strong>Safety Tip</strong><p>Share your trip with loved ones for extra security</p><small>Yesterday</small></div>
+        </div>
+        <div class="notification-item">
+          <i class="fas fa-star"></i>
+          <div><strong>Rate your last ride</strong><p>Your trip to Madina needs a rating</p><small>2 days ago</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

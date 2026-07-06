@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | My Reports</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>My Reports</h1>
+      <button class="new-report-btn" id="newReportBtn">
+        <i class="fas fa-plus"></i>
+      </button>
+    </header>
+
+    <!-- Summary Stats -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalReports">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="openReports">0</span>
+            <span class="stat-label">Open</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="resolvedReports">0</span>
+            <span class="stat-label">Resolved</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="closedReports">0</span>
+            <span class="stat-label">Closed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search report ID or report type...">
+        <button class="clear-search" id="clearSearchBtn"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <section class="filters-section" id="filtersSection">
+      <div class="filters-scroll">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="rider">Rider</button>
+        <button class="filter-btn" data-filter="passenger">Passenger</button>
+        <button class="filter-btn" data-filter="vehicle">Vehicle</button>
+        <button class="filter-btn" data-filter="delivery">Delivery</button>
+        <button class="filter-btn" data-filter="payment">Payment</button>
+        <button class="filter-btn" data-filter="safety">Safety</button>
+        <button class="filter-btn" data-filter="open">Open</button>
+        <button class="filter-btn" data-filter="under_review">Under Review</button>
+        <button class="filter-btn" data-filter="resolved">Resolved</button>
+        <button class="filter-btn" data-filter="closed">Closed</button>
+      </div>
+    </section>
+
+    <!-- Report List -->
+    <section class="reports-section">
+      <div id="reportsList" class="reports-list">
+        <!-- Report cards will be dynamically injected here -->
+      </div>
+      <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+      </div>
+      <button id="loadMoreBtn" class="load-more-btn" style="display: none;">Load More</button>
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <i class="fas fa-file-alt"></i>
+      <h3>No Reports Yet</h3>
+      <p>You haven't submitted any reports.</p>
+      <button class="create-report-btn" id="createReportBtn">Create Report</button>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div class="modal" id="detailModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="detailTitle">Report Details</h3>
+          <button class="close-modal" id="closeDetailModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="detailBody">
+          <!-- Dynamic content -->
+        </div>
+        <div class="modal-footer" id="detailFooter">
+          <!-- Dynamic action buttons -->
+        </div>
+      </div>
+    </div>
+
+    <!-- New Report Modal -->
+    <div class="modal" id="newReportModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Submit New Report</h3>
+          <button class="close-modal" id="closeNewReportModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Report Category <span class="required">*</span></label>
+            <select id="reportCategory">
+              <option value="">Select category</option>
+              <option value="rider">Rider Complaint</option>
+              <option value="passenger">Passenger Complaint</option>
+              <option value="vehicle">Vehicle Complaint</option>
+              <option value="delivery">Delivery Issue</option>
+              <option value="payment">Payment Issue</option>
+              <option value="safety">Safety Concern</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Related Ride ID (Optional)</label>
+            <input type="text" id="relatedRide" placeholder="e.g., RID-2026-0001">
+          </div>
+          <div class="form-group">
+            <label>Related Delivery ID (Optional)</label>
+            <input type="text" id="relatedDelivery" placeholder="e.g., DLV-2026-0001">
+          </div>
+          <div class="form-group">
+            <label>Description <span class="required">*</span></label>
+            <textarea id="reportDescription" placeholder="Please describe the issue in detail..." rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Upload Evidence (Optional)</label>
+            <div class="upload-zone" id="evidenceUpload">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Tap to upload images, PDF or screenshots</p>
+              <span>Max 10MB per file</span>
+              <input type="file" accept="image/*,.pdf" multiple>
+            </div>
+            <div id="uploadedFiles" class="uploaded-files"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelNewReportBtn">Cancel</button>
+          <button class="modal-btn submit-btn" id="submitReportBtn">Submit Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reply Modal -->
+    <div class="modal" id="replyModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Reply to Support</h3>
+          <button class="close-modal" id="closeReplyModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Your Message <span class="required">*</span></label>
+            <textarea id="replyMessage" placeholder="Type your reply..." rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Upload Additional Evidence (Optional)</label>
+            <div class="upload-zone" id="replyUpload">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Tap to upload files</p>
+              <input type="file" accept="image/*,.pdf" multiple>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelReplyBtn">Cancel</button>
+          <button class="modal-btn submit-btn" id="sendReplyBtn">Send Reply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="reports.js"></script>
+</body>
+</html>

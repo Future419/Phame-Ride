@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Application Status</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="rider-approval-pending.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>Application Status</h1>
+      <span class="status-badge" id="headerStatus">Pending</span>
+    </header>
+
+    <!-- Main Content -->
+    <div class="content-container" id="contentContainer">
+      <!-- Rider Information Card -->
+      <div class="rider-card">
+        <div class="rider-avatar">
+          <img id="riderAvatar" src="https://ui-avatars.com/api/?name=John+Doe&background=5B21B6&color=fff&bold=true&size=80" alt="Rider">
+        </div>
+        <div class="rider-info">
+          <h3 id="riderName">John Doe</h3>
+          <p id="riderPhone">+233 50 123 4567</p>
+          <div class="rider-meta">
+            <span><i class="fas fa-id-card"></i> <span id="applicationId">PHR-2026-000001</span></span>
+            <span><i class="fas fa-motorcycle"></i> <span id="vehicleType">Okada</span></span>
+          </div>
+          <div class="rider-meta">
+            <span><i class="fas fa-calendar-alt"></i> Submitted: <span id="submissionDate">15 June 2026</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Section -->
+      <div class="status-card" id="statusCard">
+        <!-- Dynamic status content will be injected here -->
+      </div>
+
+      <!-- Progress Timeline -->
+      <div class="timeline-card">
+        <h3>Application Progress</h3>
+        <div class="timeline" id="timeline">
+          <!-- Dynamic timeline -->
+        </div>
+      </div>
+
+      <!-- Document Review Status -->
+      <div class="documents-card">
+        <h3>Document Review</h3>
+        <div class="document-list" id="documentList">
+          <!-- Dynamic document statuses -->
+        </div>
+      </div>
+
+      <!-- Notifications Section -->
+      <div class="notifications-card" id="notificationsCard">
+        <h3>Notifications</h3>
+        <div class="notifications-list" id="notificationsList">
+          <!-- Dynamic notifications -->
+        </div>
+      </div>
+
+      <!-- Contact PHAME -->
+      <div class="contact-card">
+        <h3>Contact PHAME</h3>
+        <div class="contact-grid">
+          <button class="contact-btn" id="callSupportBtn">
+            <i class="fas fa-phone-alt"></i>
+            <span>Call</span>
+          </button>
+          <button class="contact-btn" id="whatsappSupportBtn">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </button>
+          <button class="contact-btn" id="emailSupportBtn">
+            <i class="fas fa-envelope"></i>
+            <span>Email</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto Redirect Countdown (for approved) -->
+    <div class="redirect-overlay" id="redirectOverlay" style="display: none;">
+      <div class="redirect-content">
+        <div class="redirect-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>Application Approved!</h2>
+        <p>Redirecting to your dashboard in <strong id="countdownTimer">5</strong> seconds</p>
+        <button class="redirect-now-btn" id="redirectNowBtn">Go Now</button>
+      </div>
+    </div>
+
+    <!-- Resubmit Modal -->
+    <div class="modal" id="resubmitModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Resubmit Documents</h3>
+          <button class="close-modal" id="closeResubmitModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="resubmit-info">Please upload the required documents:</p>
+          <div id="resubmitReasons" class="resubmit-reasons">
+            <!-- Dynamic reasons -->
+          </div>
+          <div class="upload-group" id="resubmitUpload">
+            <label>Upload Documents</label>
+            <div class="upload-zone">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Tap to upload</p>
+              <input type="file" accept="image/*,.pdf" multiple>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" id="cancelResubmitBtn">Cancel</button>
+          <button class="modal-btn submit-btn" id="submitResubmitBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="rider-approval-pending.js"></script>
+</body>
+</html>

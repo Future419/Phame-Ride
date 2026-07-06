@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Track Delivery</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="delivery-tracking.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Track Delivery</h1>
+      <button class="nav-support-btn" id="supportBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+      <button class="float-btn sos-float-btn" id="sosBtn">
+        <i class="fas fa-exclamation-triangle"></i>
+      </button>
+      <button class="float-btn locate-btn" id="locateBtn">
+        <i class="fas fa-location-arrow"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      
+      <div class="sheet-content">
+        <!-- Status Badge -->
+        <div class="status-badge" id="statusBadge">
+          <span class="status-icon" id="statusIcon"><i class="fas fa-spinner fa-pulse"></i></span>
+          <span class="status-text" id="statusText">Rider assigned</span>
+        </div>
+
+        <!-- Live Delivery Progress -->
+        <div class="progress-steps" id="progressSteps">
+          <div class="step completed" id="step1">
+            <div class="step-icon"><i class="fas fa-check"></i></div>
+            <span>Rider Assigned</span>
+          </div>
+          <div class="step active" id="step2">
+            <div class="step-icon"><i class="fas fa-spinner fa-pulse"></i></div>
+            <span>Going to Pickup</span>
+          </div>
+          <div class="step" id="step3">
+            <div class="step-icon"><i class="far fa-clock"></i></div>
+            <span>Arrived at Pickup</span>
+          </div>
+          <div class="step" id="step4">
+            <div class="step-icon"><i class="far fa-clock"></i></div>
+            <span>Parcel Picked Up</span>
+          </div>
+          <div class="step" id="step5">
+            <div class="step-icon"><i class="far fa-clock"></i></div>
+            <span>Delivery In Progress</span>
+          </div>
+          <div class="step" id="step6">
+            <div class="step-icon"><i class="far fa-clock"></i></div>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <!-- Rider Information -->
+        <div class="rider-card" id="riderCard">
+          <div class="rider-header">
+            <div class="rider-avatar">
+              <img id="riderAvatar" src="" alt="Rider">
+              <span class="verified-badge"><i class="fas fa-check-circle"></i></span>
+            </div>
+            <div class="rider-info">
+              <h3 id="riderName">Kwame Ansah</h3>
+              <div class="rider-rating">
+                <i class="fas fa-star"></i>
+                <span id="riderRating">4.9</span>
+                <span class="verified-text">Verified Rider</span>
+              </div>
+            </div>
+            <div class="vehicle-badge" id="vehicleBadge">
+              <i class="fas fa-truck" id="vehicleIcon"></i>
+              <span id="vehicleType">Okada</span>
+            </div>
+          </div>
+          <div class="rider-details">
+            <div class="detail-item">
+              <i class="fas fa-id-card"></i>
+              <span id="vehicleNumber">GW 1234-25</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-phone-alt"></i>
+              <span id="riderPhone">+233 50 123 4567</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live ETA Section -->
+        <div class="eta-card" id="etaCard">
+          <div class="eta-grid">
+            <div class="eta-item">
+              <span class="eta-label">Estimated Delivery</span>
+              <span class="eta-value" id="etaValue">8 min</span>
+            </div>
+            <div class="eta-divider"></div>
+            <div class="eta-item">
+              <span class="eta-label">Distance</span>
+              <span class="eta-value" id="distanceValue">2.3 km</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 15%;"></div>
+          </div>
+        </div>
+
+        <!-- Delivery Information -->
+        <div class="delivery-info-card">
+          <div class="delivery-id">
+            <span class="label">Delivery ID</span>
+            <span class="value" id="deliveryId">DLV-2026-0001</span>
+          </div>
+          <div class="delivery-route">
+            <div class="route-point">
+              <i class="fas fa-circle pickup-dot"></i>
+              <span id="pickupAddress">Bechem Market</span>
+            </div>
+            <div class="route-line"></div>
+            <div class="route-point">
+              <i class="fas fa-map-marker-alt dest-dot"></i>
+              <span id="destAddress">Presbyterian Junction</span>
+            </div>
+          </div>
+          <div class="delivery-meta">
+            <div class="meta-item"><i class="fas fa-truck"></i> <span id="deliveryVehicle">Okada</span></div>
+            <div class="meta-item"><i class="fas fa-money-bill-wave"></i> <span id="deliveryFare">GH₵8 - GH₵12</span></div>
+            <div class="meta-item"><i class="fas fa-credit-card"></i> <span id="deliveryPayment">Cash</span></div>
+          </div>
+          <div class="delivery-note" id="deliveryNote">
+            <i class="fas fa-sticky-note"></i>
+            <span>"Call receiver before arrival."</span>
+          </div>
+        </div>
+
+        <!-- Contact Rider -->
+        <div class="contact-section">
+          <button class="contact-btn call-btn" id="callBtn">
+            <i class="fas fa-phone-alt"></i> Call Rider
+          </button>
+          <button class="contact-btn chat-btn" id="chatBtn">
+            <i class="fas fa-comment-dots"></i> Chat Rider
+          </button>
+        </div>
+
+        <!-- Quick Messages -->
+        <div class="quick-messages" id="quickMessages">
+          <button class="quick-msg" data-msg="I have handed over the parcel.">📦 Handed over parcel</button>
+          <button class="quick-msg" data-msg="Please call before delivery.">📞 Call before delivery</button>
+          <button class="quick-msg" data-msg="Receiver is expecting the parcel.">👤 Receiver expecting</button>
+        </div>
+
+        <!-- Share Tracking -->
+        <div class="share-section">
+          <h4>Share Delivery Tracking</h4>
+          <div class="share-actions">
+            <button class="share-btn copy-btn" id="copyLinkBtn"><i class="fas fa-copy"></i> Copy Link</button>
+            <button class="share-btn whatsapp-btn"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+            <button class="share-btn sms-btn"><i class="fas fa-sms"></i> SMS</button>
+          </div>
+        </div>
+
+        <!-- Delivery Timeline -->
+        <div class="timeline-section">
+          <h4>Delivery Timeline</h4>
+          <div class="timeline" id="timeline">
+            <div class="timeline-item completed">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Request Created</span>
+                <span class="timeline-time" id="timeCreated">Today, 2:30 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item completed">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Rider Assigned</span>
+                <span class="timeline-time" id="timeAssigned">Today, 2:32 PM</span>
+              </div>
+            </div>
+            <div class="timeline-item active">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Going to Pickup</span>
+                <span class="timeline-time" id="timePickup">In progress...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cancel Button (only before pickup) -->
+        <button class="cancel-btn" id="cancelBtn">Cancel Delivery</button>
+      </div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-header">
+        <h3>Chat with Rider</h3>
+        <button class="close-chat" id="closeChatBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message received">
+          <div class="message-content">Hello! I'm on my way to pick up the parcel.</div>
+          <span class="message-time">Just now</span>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+      <div class="share-content">
+        <h3>Share Tracking</h3>
+        <p>Share this link to track the delivery</p>
+        <div class="share-link-container">
+          <input type="text" id="shareLink" readonly>
+          <button id="copyModalLinkBtn"><i class="fas fa-copy"></i></button>
+        </div>
+        <button class="close-share" id="closeShareBtn">Close</button>
+      </div>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div class="cancel-modal" id="cancelModal">
+      <div class="cancel-content">
+        <h3>Cancel Delivery?</h3>
+        <p>Why are you cancelling?</p>
+        <div class="cancel-reasons">
+          <button class="cancel-reason" data-reason="ordered_by_mistake">Ordered By Mistake</button>
+          <button class="cancel-reason" data-reason="no_longer_needed">No Longer Needed</button>
+          <button class="cancel-reason" data-reason="wrong_location">Wrong Location</button>
+          <button class="cancel-reason" data-reason="other">Other</button>
+        </div>
+        <div class="cancel-actions">
+          <button class="confirm-cancel" id="confirmCancelBtn">Yes, Cancel</button>
+          <button class="keep-delivery" id="keepDeliveryBtn">Keep Delivery</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div class="sos-modal" id="sosModal">
+      <div class="sos-content">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Emergency SOS</h3>
+        <p>Select an emergency action</p>
+        <button class="sos-action" id="contactEmergencyBtn">
+          <i class="fas fa-user-friends"></i> Contact Emergency Contact
+        </button>
+        <button class="sos-action" id="shareLocationBtn">
+          <i class="fas fa-location-dot"></i> Share Live Location
+        </button>
+        <button class="sos-action" id="contactSupportSosBtn">
+          <i class="fas fa-headset"></i> Contact PHAME Support
+        </button>
+        <button class="close-sos" id="closeSosBtn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry" async defer></script>
+  <script src="delivery-tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Finding a Rider</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="searching-rider.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Finding a Rider</h1>
+      <button class="nav-support-btn" id="supportBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Quick Safety Buttons -->
+    <div class="safety-floating-buttons">
+      <button class="safety-float-btn sos-btn" id="sosBtn">
+        <i class="fas fa-exclamation-triangle"></i>
+      </button>
+      <button class="safety-float-btn" id="supportFloatBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Sheet - Search Status -->
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      
+      <div class="sheet-content">
+        <!-- Search Animation -->
+        <div class="search-animation">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring delay-1"></div>
+          <div class="pulse-ring delay-2"></div>
+          <div class="search-icon">
+            <i class="fas fa-motorcycle"></i>
+          </div>
+        </div>
+
+        <!-- Search Status Text -->
+        <div class="search-status">
+          <h2 id="statusHeadline">Finding your rider...</h2>
+          <p id="statusSubheadline">Please wait while we notify nearby riders.</p>
+        </div>
+
+        <!-- Live Search Progress -->
+        <div class="progress-steps" id="progressSteps">
+          <div class="step completed" id="step1">
+            <div class="step-icon"><i class="fas fa-check"></i></div>
+            <span>Ride Request Created</span>
+          </div>
+          <div class="step active" id="step2">
+            <div class="step-icon"><i class="fas fa-spinner fa-pulse"></i></div>
+            <span>Searching Nearby Riders</span>
+          </div>
+          <div class="step" id="step3">
+            <div class="step-icon"><i class="far fa-clock"></i></div>
+            <span>Sending Ride Requests</span>
+          </div>
+          <div class="step" id="step4">
+            <div class="step-icon"><i class="far fa-hourglass"></i></div>
+            <span>Waiting for Acceptance</span>
+          </div>
+        </div>
+
+        <!-- Search Timer -->
+        <div class="search-timer">
+          <span class="timer-label">Searching Time:</span>
+          <span class="timer-value" id="searchTimer">00:00</span>
+        </div>
+
+        <!-- Trip Summary Card -->
+        <div class="trip-summary-card">
+          <div class="trip-route">
+            <div class="trip-point">
+              <i class="fas fa-circle pickup-dot"></i>
+              <span id="pickupAddress">Loading pickup...</span>
+            </div>
+            <div class="trip-line"></div>
+            <div class="trip-point">
+              <i class="fas fa-map-marker-alt dest-dot"></i>
+              <span id="destAddress">Loading destination...</span>
+            </div>
+          </div>
+          <div class="trip-meta">
+            <div class="meta-item">
+              <i class="fas fa-motorcycle"></i>
+              <span id="vehicleName">Okada</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-money-bill-wave"></i>
+              <span id="fareDisplay">GH₵—</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-credit-card"></i>
+              <span id="paymentDisplay">Cash</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cancel Button -->
+        <button class="cancel-btn" id="cancelBtn">
+          Cancel Request
+        </button>
+      </div>
+    </div>
+
+    <!-- Rider Found Success Modal -->
+    <div class="success-modal" id="successModal">
+      <div class="success-content">
+        <div class="success-animation">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Rider Found!</h2>
+        <div class="rider-info" id="riderInfo">
+          <div class="rider-avatar">
+            <img id="riderAvatar" src="" alt="Rider">
+          </div>
+          <div class="rider-details">
+            <h3 id="riderName">John Doe</h3>
+            <div class="rider-rating">
+              <i class="fas fa-star"></i>
+              <span id="riderRating">4.8</span>
+            </div>
+            <p id="riderVehicle">🛵 Okada</p>
+            <p class="rider-eta" id="riderEta">2 minutes away</p>
+          </div>
+        </div>
+        <div class="redirect-timer">
+          <span>Redirecting in <strong id="countdownTimer">3</strong>s</span>
+          <div class="countdown-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="cancel-modal" id="cancelModal">
+      <div class="cancel-content">
+        <h3>Cancel Ride Request?</h3>
+        <p>Why are you cancelling?</p>
+        <div class="cancel-reasons">
+          <button class="cancel-reason" data-reason="waiting_too_long">Waiting Too Long</button>
+          <button class="cancel-reason" data-reason="ordered_by_mistake">Ordered By Mistake</button>
+          <button class="cancel-reason" data-reason="changed_mind">Changed My Mind</button>
+          <button class="cancel-reason" data-reason="other">Other</button>
+        </div>
+        <div class="cancel-actions">
+          <button class="confirm-cancel" id="confirmCancelBtn">Cancel Ride</button>
+          <button class="keep-waiting" id="keepWaitingBtn">Keep Waiting</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Rider Found Modal -->
+    <div class="no-rider-modal" id="noRiderModal">
+      <div class="no-rider-content">
+        <i class="fas fa-sad-tear"></i>
+        <h3>No Riders Available</h3>
+        <p>Unfortunately, no riders are available at the moment.</p>
+        <div class="no-rider-actions">
+          <button class="try-again-btn" id="tryAgainBtn">Try Again</button>
+          <button class="change-vehicle-btn" id="changeVehicleBtn">Change Vehicle</button>
+          <button class="return-home-btn" id="returnHomeBtn">Return Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div class="sos-modal" id="sosModal">
+      <div class="sos-content">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Emergency SOS</h3>
+        <p>Select an emergency action</p>
+        <button class="sos-action" id="contactEmergencyBtn">
+          <i class="fas fa-user-friends"></i> Contact Emergency Contact
+        </button>
+        <button class="sos-action" id="shareLocationBtn">
+          <i class="fas fa-location-dot"></i> Share Live Location
+        </button>
+        <button class="sos-action" id="contactSupportSosBtn">
+          <i class="fas fa-headset"></i> Contact PHAME Support
+        </button>
+        <button class="close-sos" id="closeSosBtn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry" async defer></script>
+  <script src="searching-rider.js"></script>
+</body>
+</html>

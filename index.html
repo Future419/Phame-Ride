@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHAME — Ride. Send. Move.</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="i.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        PH<span>AME</span>
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav links -->
+      <nav class="nav-menu" id="nav-menu" role="navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-auth">
+          <a href="#" class="btn btn-ghost">Login</a>
+          <a href="#" class="btn btn-primary">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <!-- Decorative blobs -->
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <div class="hero-container">
+      <!-- Left: text -->
+      <div class="hero-text reveal">
+        <span class="hero-badge">
+          <i class="fa-solid fa-bolt"></i> Now live in your community
+        </span>
+        <h1 class="hero-headline">
+          Your Journey<br />Begins with<br /><span class="gradient-text">PHAME</span>
+        </h1>
+        <p class="hero-sub">
+          Book Okada and Pragia rides or send parcels quickly and safely across your community.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary btn-lg">
+            Get Started <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#services" class="btn btn-outline btn-lg">
+            Learn More
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>10k+</strong>
+            <span>Rides Completed</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>500+</strong>
+            <span>Verified Riders</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>4.9★</strong>
+            <span>User Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: illustration -->
+      <div class="hero-illustration reveal reveal-right">
+        <div class="illus-card illus-card-main">
+          <div class="illus-icon">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div class="illus-info">
+            <strong>Ride Booked!</strong>
+            <span>Rider is 2 min away</span>
+          </div>
+          <div class="illus-dot illus-dot-green"></div>
+        </div>
+
+        <div class="illus-map" aria-hidden="true">
+          <!-- Stylised map grid -->
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Road grid -->
+            <rect width="320" height="220" rx="20" fill="#f3f0ff"/>
+            <!-- Horizontal roads -->
+            <rect x="0" y="60" width="320" height="14" fill="#ddd6fe" rx="2"/>
+            <rect x="0" y="130" width="320" height="14" fill="#ddd6fe" rx="2"/>
+            <!-- Vertical roads -->
+            <rect x="80" y="0" width="14" height="220" fill="#ddd6fe" rx="2"/>
+            <rect x="200" y="0" width="14" height="220" fill="#ddd6fe" rx="2"/>
+            <!-- Road markings -->
+            <rect x="18" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <rect x="60" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <rect x="110" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <rect x="160" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <rect x="228" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <rect x="276" y="66" width="30" height="2" fill="white" opacity="0.7"/>
+            <!-- Buildings -->
+            <rect x="20" y="20" width="44" height="36" rx="4" fill="#c4b5fd"/>
+            <rect x="30" y="28" width="8" height="10" rx="1" fill="#7c3aed" opacity="0.5"/>
+            <rect x="44" y="28" width="8" height="10" rx="1" fill="#7c3aed" opacity="0.5"/>
+            <rect x="110" y="16" width="60" height="40" rx="4" fill="#a78bfa"/>
+            <rect x="120" y="24" width="10" height="14" rx="1" fill="#5b21b6" opacity="0.4"/>
+            <rect x="136" y="24" width="10" height="14" rx="1" fill="#5b21b6" opacity="0.4"/>
+            <rect x="152" y="24" width="10" height="14" rx="1" fill="#5b21b6" opacity="0.4"/>
+            <rect x="228" y="22" width="50" height="34" rx="4" fill="#c4b5fd"/>
+            <rect x="238" y="30" width="8" height="10" rx="1" fill="#7c3aed" opacity="0.5"/>
+            <rect x="254" y="30" width="8" height="10" rx="1" fill="#7c3aed" opacity="0.5"/>
+            <!-- Route line -->
+            <polyline points="60,155 60,100 87,100 87,67 200,67 200,100 260,100" stroke="#F97316" stroke-width="3" stroke-dasharray="8 4" stroke-linecap="round"/>
+            <!-- Origin pin -->
+            <circle cx="60" cy="158" r="8" fill="#5B21B6"/>
+            <circle cx="60" cy="158" r="4" fill="white"/>
+            <!-- Destination pin -->
+            <circle cx="260" cy="100" r="9" fill="#F97316"/>
+            <text x="257" y="104" font-size="9" fill="white" font-weight="bold">★</text>
+            <!-- Rider icon -->
+            <circle cx="160" cy="67" r="13" fill="#5B21B6"/>
+            <text x="153" y="71" font-size="13" fill="white">🏍</text>
+          </svg>
+        </div>
+
+        <!-- Floating mini cards -->
+        <div class="illus-card illus-card-float illus-card-float-1">
+          <i class="fa-solid fa-box"></i>
+          <span>Parcel Sent</span>
+        </div>
+        <div class="illus-card illus-card-float illus-card-float-2">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Safe &amp; Insured</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">What We Offer</span>
+        <h2>Seamless Services,<br />Built for Your Life</h2>
+        <p>Everything you need — rides and deliveries — in one platform.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1: PHAME RIDES -->
+        <div class="service-card reveal">
+          <div class="service-icon-wrap service-icon-purple">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div class="service-body">
+            <h3>PHAME Rides</h3>
+            <p>Book Okada and Pragia rides in minutes. Fast, comfortable, and always on time.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check"></i> Okada &amp; Pragia options</li>
+              <li><i class="fa-solid fa-check"></i> Real-time GPS tracking</li>
+              <li><i class="fa-solid fa-check"></i> Fixed fare, no surprises</li>
+            </ul>
+            <a href="#" class="service-link">
+              Book a Ride <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-glow service-card-glow-purple" aria-hidden="true"></div>
+        </div>
+
+        <!-- Card 2: PHAME SEND -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap service-icon-orange">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+          <div class="service-body">
+            <h3>PHAME Send</h3>
+            <p>Send parcels, documents, and packages safely to any corner of your community.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check"></i> Same-day delivery</li>
+              <li><i class="fa-solid fa-check"></i> Proof of delivery photo</li>
+              <li><i class="fa-solid fa-check"></i> Fragile item handling</li>
+            </ul>
+            <a href="#" class="service-link service-link-orange">
+              Send a Parcel <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-glow service-card-glow-orange" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="how-it-works section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge section-badge-orange">How It Works</span>
+        <h2>Ride or Send in<br />Four Simple Steps</h2>
+        <p>From booking to drop-off, we've made every step effortless.</p>
+      </div>
+
+      <div class="steps-track">
+
+        <div class="step reveal">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+            <div class="step-num">01</div>
+          </div>
+          <div class="step-connector" aria-hidden="true"></div>
+          <h4>Choose a Service</h4>
+          <p>Select PHAME Rides for transport or PHAME Send for deliveries.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-1">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="step-num">02</div>
+          </div>
+          <div class="step-connector" aria-hidden="true"></div>
+          <h4>Set Pickup &amp; Destination</h4>
+          <p>Drop your pins or type in your locations — it takes seconds.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-2">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+            <div class="step-num">03</div>
+          </div>
+          <div class="step-connector" aria-hidden="true"></div>
+          <h4>Get Matched with a Rider</h4>
+          <p>Our system instantly pairs you with a verified, nearby rider.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-3">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+            <div class="step-num">04</div>
+          </div>
+          <!-- No connector after last step -->
+          <h4>Complete Your Trip</h4>
+          <p>Arrive safely or track your parcel until it reaches its destination.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY CHOOSE PHAME ===================== -->
+  <section class="why-phame section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Why PHAME?</span>
+        <h2>Built Around You,<br />Every Single Ride</h2>
+        <p>We built every feature with one goal: your peace of mind.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h4>Fast Booking</h4>
+          <p>Book a ride or schedule a delivery in under 60 seconds.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon feature-icon-orange"><i class="fa-solid fa-shield-heart"></i></div>
+          <h4>Safe Rides</h4>
+          <p>Every journey is monitored, with emergency contacts always notified.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon"><i class="fa-solid fa-id-card"></i></div>
+          <h4>Verified Riders</h4>
+          <p>All riders pass background checks, document verification, and training.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon feature-icon-orange"><i class="fa-solid fa-location-crosshairs"></i></div>
+          <h4>Real-Time Tracking</h4>
+          <p>Watch your rider move on the live map from pickup to drop-off.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon"><i class="fa-solid fa-flag"></i></div>
+          <h4>Easy Reporting</h4>
+          <p>Report any issue in-app and get a response from our team within minutes.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon feature-icon-orange"><i class="fa-solid fa-tags"></i></div>
+          <h4>Affordable Prices</h4>
+          <p>Transparent fares with no hidden charges — know your cost before you go.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SAFETY ===================== -->
+  <section class="safety section" id="safety">
+    <div class="container">
+      <div class="safety-inner">
+        <div class="safety-text reveal">
+          <span class="section-badge section-badge-white">Safety First</span>
+          <h2>Your Safety Is<br />Our Priority</h2>
+          <p>
+            PHAME is designed from the ground up with safety at its core.
+            Whether you're a passenger, a sender, or a rider — you're protected.
+          </p>
+          <a href="#" class="btn btn-white btn-lg">
+            Learn About Safety <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="safety-cards reveal reveal-right">
+
+          <div class="safety-card">
+            <div class="safety-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <h4>Verified Passengers</h4>
+              <p>Phone-verified accounts with ID confirmation for added accountability.</p>
+            </div>
+          </div>
+
+          <div class="safety-card">
+            <div class="safety-icon safety-icon-orange"><i class="fa-solid fa-helmet-safety"></i></div>
+            <div>
+              <h4>Verified Riders</h4>
+              <p>Background-checked, trained, and licensed riders only.</p>
+            </div>
+          </div>
+
+          <div class="safety-card">
+            <div class="safety-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <div>
+              <h4>Emergency SOS</h4>
+              <p>One tap sends your location and trip details to emergency contacts.</p>
+            </div>
+          </div>
+
+          <div class="safety-card">
+            <div class="safety-icon safety-icon-orange"><i class="fa-solid fa-share-nodes"></i></div>
+            <div>
+              <h4>Trip Sharing</h4>
+              <p>Share your live trip status with family and friends in real time.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-section section" id="contact">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="cta-blob" aria-hidden="true"></div>
+        <span class="section-badge section-badge-orange">Get Started Today</span>
+        <h2>Ready to Ride with PHAME?</h2>
+        <p>Join thousands of happy commuters and senders already using PHAME every day.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-user-plus"></i> Register Now
+          </a>
+          <a href="#" class="btn btn-outline btn-lg">
+            Login <i class="fa-solid fa-right-to-bracket"></i>
+          </a>
+        </div>
+        <!-- App badges placeholder -->
+        <div class="cta-app-note">
+          <i class="fa-brands fa-google-play"></i> Google Play &nbsp;·&nbsp;
+          <i class="fa-brands fa-apple"></i> App Store &nbsp;— <em>Coming Soon</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo footer-logo">PH<span>AME</span></a>
+          <p>Ride. Send. Move. — Connecting communities one journey at a time.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#">PHAME Rides</a></li>
+            <li><a href="#">PHAME Send</a></li>
+            <li><a href="#">Become a Rider</a></li>
+            <li><a href="#">Business</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">Safety Tips</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Report an Issue</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li>
+              <a href="mailto:hello@phame.app">
+                <i class="fa-solid fa-envelope"></i> hello@phame.app
+              </a>
+            </li>
+            <li>
+              <a href="tel:+233000000000">
+                <i class="fa-solid fa-phone"></i> +233 000 000 000
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <i class="fa-solid fa-location-dot"></i> Accra, Ghana
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> PHAME. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

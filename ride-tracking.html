@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Track Your Ride</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="ride-tracking.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Track Your Ride</h1>
+      <button class="nav-support-btn" id="supportBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Floating Bottom Sheet -->
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      
+      <div class="sheet-content">
+        <!-- Live Status Badge -->
+        <div class="status-badge" id="statusBadge">
+          <span class="status-icon"><i class="fas fa-spinner fa-pulse"></i></span>
+          <span class="status-text" id="statusText">Rider is coming to pick you up</span>
+        </div>
+
+        <!-- Rider Information Card -->
+        <div class="rider-card" id="riderCard">
+          <div class="rider-header">
+            <div class="rider-avatar">
+              <img id="riderAvatar" src="" alt="Rider">
+              <span class="verified-badge"><i class="fas fa-check-circle"></i></span>
+            </div>
+            <div class="rider-info">
+              <h3 id="riderName">Kwame Ansah</h3>
+              <div class="rider-rating">
+                <i class="fas fa-star"></i>
+                <span id="riderRating">4.9</span>
+                <span class="verified-text">Verified Rider</span>
+              </div>
+            </div>
+            <div class="vehicle-badge" id="vehicleBadge">
+              <i class="fas fa-motorcycle"></i>
+              <span id="vehicleType">Okada</span>
+            </div>
+          </div>
+          <div class="rider-details">
+            <div class="detail-item">
+              <i class="fas fa-id-card"></i>
+              <span id="vehicleNumber">GW 1234-25</span>
+            </div>
+            <div class="detail-item">
+              <i class="fas fa-phone-alt"></i>
+              <span id="riderPhone">+233 50 123 4567</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Arrival Information -->
+        <div class="arrival-card" id="arrivalCard">
+          <div class="arrival-info">
+            <div class="arrival-item">
+              <span class="label">Estimated Arrival</span>
+              <span class="value" id="etaValue">2 mins away</span>
+            </div>
+            <div class="arrival-divider"></div>
+            <div class="arrival-item">
+              <span class="label">Distance</span>
+              <span class="value" id="distanceValue">450 meters</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="action-buttons">
+          <button class="action-btn call-btn" id="callBtn">
+            <i class="fas fa-phone-alt"></i>
+            <span>Call</span>
+          </button>
+          <button class="action-btn chat-btn" id="chatBtn">
+            <i class="fas fa-comment-dots"></i>
+            <span>Chat</span>
+          </button>
+          <button class="action-btn share-btn" id="shareBtn">
+            <i class="fas fa-share-alt"></i>
+            <span>Share</span>
+          </button>
+          <button class="action-btn sos-btn" id="sosBtn">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>SOS</span>
+          </button>
+        </div>
+
+        <!-- Trip Information -->
+        <div class="trip-info-card">
+          <div class="trip-route">
+            <div class="trip-point">
+              <i class="fas fa-circle pickup-dot"></i>
+              <span id="pickupAddress">Loading pickup...</span>
+            </div>
+            <div class="trip-line"></div>
+            <div class="trip-point">
+              <i class="fas fa-map-marker-alt dest-dot"></i>
+              <span id="destAddress">Loading destination...</span>
+            </div>
+          </div>
+          <div class="trip-meta">
+            <div class="meta-item"><i class="fas fa-road"></i> <span id="tripDistance">2.4 km</span></div>
+            <div class="meta-item"><i class="fas fa-money-bill-wave"></i> <span id="tripFare">GH₵8 - GH₵12</span></div>
+            <div class="meta-item"><i class="fas fa-credit-card"></i> <span id="tripPayment">Cash</span></div>
+          </div>
+        </div>
+
+        <!-- Cancel Ride Button (only before trip starts) -->
+        <button class="cancel-btn" id="cancelBtn">Cancel Ride</button>
+      </div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-header">
+        <h3>Chat with Rider</h3>
+        <button class="close-chat" id="closeChatBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message received">
+          <div class="message-content">Hello! I'm on my way to pick you up.</div>
+          <span class="message-time">Just now</span>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- Share Trip Modal -->
+    <div class="share-modal" id="shareModal">
+      <div class="share-content">
+        <h3>Share Trip</h3>
+        <p>Share your live ride status with family and friends</p>
+        <div class="share-link-container">
+          <input type="text" id="shareLink" readonly>
+          <button id="copyLinkBtn"><i class="fas fa-copy"></i></button>
+        </div>
+        <div class="share-options">
+          <button class="share-option"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <button class="share-option"><i class="fab fa-telegram"></i> Telegram</button>
+          <button class="share-option"><i class="fas fa-envelope"></i> Email</button>
+        </div>
+        <button class="close-share" id="closeShareBtn">Close</button>
+      </div>
+    </div>
+
+    <!-- Report Rider Modal -->
+    <div class="report-modal" id="reportModal">
+      <div class="report-content">
+        <h3>Report Rider</h3>
+        <p>Please select a reason for reporting</p>
+        <div class="report-reasons">
+          <button class="report-reason" data-reason="dangerous_riding">Dangerous riding</button>
+          <button class="report-reason" data-reason="rude_behavior">Rude behavior</button>
+          <button class="report-reason" data-reason="harassment">Harassment</button>
+          <button class="report-reason" data-reason="vehicle_issue">Vehicle issue</button>
+          <button class="report-reason" data-reason="overcharging">Overcharging</button>
+          <button class="report-reason" data-reason="other">Other</button>
+        </div>
+        <textarea id="reportDetails" placeholder="Additional details (optional)"></textarea>
+        <div class="report-actions">
+          <button class="submit-report" id="submitReportBtn">Submit Report</button>
+          <button class="cancel-report" id="cancelReportBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS Modal -->
+    <div class="sos-modal" id="sosModal">
+      <div class="sos-content">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>Emergency SOS</h3>
+        <p>Select an emergency action</p>
+        <button class="sos-action" id="contactEmergencyBtn">
+          <i class="fas fa-user-friends"></i> Contact Emergency Contact
+        </button>
+        <button class="sos-action" id="shareLocationBtn">
+          <i class="fas fa-location-dot"></i> Share Live Location
+        </button>
+        <button class="sos-action" id="contactSupportSosBtn">
+          <i class="fas fa-headset"></i> Contact PHAME Support
+        </button>
+        <button class="close-sos" id="closeSosBtn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="cancel-modal" id="cancelModal">
+      <div class="cancel-content">
+        <h3>Cancel Ride?</h3>
+        <p>Why are you cancelling?</p>
+        <div class="cancel-reasons">
+          <button class="cancel-reason" data-reason="rider_taking_too_long">Rider taking too long</button>
+          <button class="cancel-reason" data-reason="emergency">Emergency</button>
+          <button class="cancel-reason" data-reason="ordered_by_mistake">Ordered by mistake</button>
+          <button class="cancel-reason" data-reason="other">Other</button>
+        </div>
+        <div class="cancel-actions">
+          <button class="confirm-cancel" id="confirmCancelBtn">Yes, Cancel Ride</button>
+          <button class="keep-ride" id="keepRideBtn">Keep Ride</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry" async defer></script>
+  <script src="ride-tracking.js"></script>
+</body>
+</html>

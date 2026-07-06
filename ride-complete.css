@@ -1,0 +1,690 @@
+/* ride-complete.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #5B21B6;
+  --primary-light: #7C3AED;
+  --primary-dark: #4C1D95;
+  --secondary: #F97316;
+  --secondary-light: #FB923C;
+  --text-dark: #111827;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+  --white: #FFFFFF;
+  --bg-page: #F8FAFC;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #DC2626;
+  --border-light: #E5E7EB;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.app-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--bg-page);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Success Section */
+.success-section {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  border-radius: 0 0 32px 32px;
+}
+
+.check-animation {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+}
+
+.check-circle {
+  width: 80px;
+  height: 80px;
+  background: var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  animation: scaleIn 0.5s ease-out;
+}
+
+.check-circle i {
+  font-size: 2.5rem;
+  color: var(--white);
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-section h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.success-section p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Content Container */
+.content-container {
+  padding: 20px 16px 80px;
+}
+
+/* Cards Common */
+.summary-card, .fare-card, .payment-card, .rider-card, .rating-card, .receipt-card, .loyalty-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+/* Trip Summary */
+.trip-route {
+  margin-bottom: 16px;
+}
+
+.trip-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.pickup-dot {
+  color: var(--success);
+  font-size: 0.7rem;
+}
+
+.dest-dot {
+  color: var(--secondary);
+}
+
+.trip-line {
+  width: 2px;
+  height: 20px;
+  background: var(--border-light);
+  margin-left: 9px;
+  margin-bottom: 4px;
+}
+
+.trip-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-item i {
+  width: 28px;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.stat-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Fare Summary */
+.fare-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fare-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.fare-row.total {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-dark);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 4px;
+}
+
+.discount {
+  color: var(--success);
+}
+
+/* Payment Card */
+.payment-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.payment-method i {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.payment-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.payment-status.paid {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.payment-status.pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+/* Rider Card */
+.rider-info {
+  display: flex;
+  gap: 16px;
+}
+
+.rider-avatar {
+  position: relative;
+}
+
+.rider-avatar img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.verified-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: var(--success);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: white;
+  border: 2px solid var(--white);
+}
+
+.rider-details h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.rider-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.rider-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--warning);
+}
+
+/* Rating Section */
+.stars-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stars-container i {
+  font-size: 2rem;
+  cursor: pointer;
+  transition: var(--transition);
+  color: #D1D5DB;
+}
+
+.stars-container i:hover,
+.stars-container i.active {
+  color: var(--warning);
+}
+
+.review-input textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  resize: vertical;
+  outline: none;
+  transition: var(--transition);
+}
+
+.review-input textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.1);
+}
+
+.report-link {
+  text-align: right;
+  margin: 12px 0;
+}
+
+.report-link a {
+  color: var(--error);
+  font-size: 0.7rem;
+  text-decoration: none;
+}
+
+.submit-rating-btn {
+  width: 100%;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 60px;
+  padding: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.submit-rating-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+/* Receipt Card */
+.view-receipt-btn {
+  width: 100%;
+  background: transparent;
+  border: 2px solid var(--primary);
+  border-radius: 60px;
+  padding: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.view-receipt-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.receipt-actions button {
+  flex: 1;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 40px;
+  padding: 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.receipt-actions button:hover {
+  border-color: var(--primary);
+}
+
+/* Safety Follow-up */
+.safety-followup {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+}
+
+.safety-followup p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.safety-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.safety-yes, .safety-no {
+  padding: 8px 24px;
+  border-radius: 40px;
+  border: 1px solid var(--border-light);
+  background: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.safety-yes:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.safety-no:hover {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.safety-feedback {
+  margin-top: 12px;
+}
+
+.safety-feedback textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 8px;
+}
+
+.submit-feedback-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 20px;
+  cursor: pointer;
+}
+
+/* Loyalty Card */
+.loyalty-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.05), rgba(249, 115, 22, 0.05));
+  border: 1px solid rgba(91, 33, 182, 0.15);
+}
+
+.loyalty-card i {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.loyalty-card h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.loyalty-card p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.action-btn {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.action-btn i {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.action-btn span {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+/* Modals */
+.receipt-modal, .report-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.receipt-modal-content, .report-modal-content {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  max-width: 380px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.receipt-details {
+  padding: 20px;
+}
+
+.receipt-details .receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+
+.receipt-details .receipt-total {
+  font-weight: 800;
+  font-size: 1rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  margin-top: 10px;
+}
+
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  gap: 12px;
+}
+
+.report-modal-content {
+  padding: 24px;
+}
+
+.report-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.report-reason {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 40px;
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.report-reason.selected {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.report-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.submit-report {
+  flex: 1;
+  background: var(--error);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.cancel-report {
+  flex: 1;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 40px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .trip-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

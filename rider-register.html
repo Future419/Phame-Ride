@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Become a Rider</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="rider-register.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <button class="back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>Become a PHAME Rider</h1>
+      <span class="step-indicator" id="stepIndicator">1 / 5</span>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="progress-step active" data-step="1">1</div>
+        <div class="progress-step" data-step="2">2</div>
+        <div class="progress-step" data-step="3">3</div>
+        <div class="progress-step" data-step="4">4</div>
+        <div class="progress-step" data-step="5">5</div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-container">
+      <!-- Step 1: Account Information -->
+      <div class="step-content active" data-step="1">
+        <div class="step-header">
+          <h2>Account Information</h2>
+          <p>Create your rider account</p>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="your@email.com">
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number <span class="required">*</span></label>
+          <div class="phone-input-wrapper">
+            <div class="country-code">
+              <span>+233</span>
+            </div>
+            <input type="tel" id="phone" placeholder="501234567">
+          </div>
+          <div class="error-message" id="phoneError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Town / City <span class="required">*</span></label>
+          <select id="city">
+            <option value="">Select your town/city</option>
+            <option value="bechem">Bechem</option>
+            <option value="sunyani">Sunyani</option>
+            <option value="techiman">Techiman</option>
+            <option value="goaso">Goaso</option>
+            <option value="kumasi">Kumasi</option>
+            <option value="accra">Accra</option>
+            <option value="takoradi">Takoradi</option>
+            <option value="tamale">Tamale</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="error-message" id="cityError"></div>
+        </div>
+
+        <div class="form-group otp-section" id="otpSection" style="display: none;">
+          <label>Phone Verification</label>
+          <div class="otp-status" id="otpStatus">
+            <i class="fas fa-clock"></i>
+            <span>Verification pending</span>
+          </div>
+          <div class="otp-input-wrapper">
+            <input type="text" id="otpInput" placeholder="Enter 6-digit code" maxlength="6">
+            <button class="verify-otp-btn" id="verifyOtpBtn">Verify</button>
+          </div>
+          <button class="resend-otp-btn" id="resendOtpBtn">Resend OTP</button>
+          <div class="error-message" id="otpError"></div>
+        </div>
+
+        <button class="send-otp-btn" id="sendOtpBtn">Send Verification Code</button>
+
+        <div class="step-navigation">
+          <button class="next-btn" id="step1Next" disabled>Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 2: Personal Information -->
+      <div class="step-content" data-step="2">
+        <div class="step-header">
+          <h2>Personal Information</h2>
+          <p>Tell us about yourself</p>
+        </div>
+
+        <div class="form-group">
+          <label>First Name <span class="required">*</span></label>
+          <input type="text" id="firstName" placeholder="Enter your first name">
+          <div class="error-message" id="firstNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Last Name <span class="required">*</span></label>
+          <input type="text" id="lastName" placeholder="Enter your last name">
+          <div class="error-message" id="lastNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Referral Code (Optional)</label>
+          <input type="text" id="referralCode" placeholder="Enter referral code">
+        </div>
+
+        <div class="form-group">
+          <label>What kind of vehicle do you have? <span class="required">*</span></label>
+          <select id="vehicleType">
+            <option value="">Select vehicle type</option>
+            <!-- Dynamically loaded from admin -->
+          </select>
+          <div class="error-message" id="vehicleTypeError"></div>
+        </div>
+
+        <div class="step-navigation">
+          <button class="back-btn-step" data-step="1"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="next-btn" id="step2Next">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Driver Information -->
+      <div class="step-content" data-step="3">
+        <div class="step-header">
+          <h2>Driver Information</h2>
+          <p>Upload your identification documents</p>
+        </div>
+
+        <div class="form-group">
+          <label>Driver License Number <span class="required">*</span></label>
+          <input type="text" id="licenseNumber" placeholder="Enter license number">
+          <div class="error-message" id="licenseError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Profile Photo <span class="required">*</span></label>
+          <div class="upload-zone" id="profileUpload">
+            <i class="fas fa-user"></i>
+            <p>Tap to upload profile photo</p>
+            <span>JPG, PNG, WEBP (max 10MB)</span>
+            <input type="file" id="profileInput" accept="image/*">
+          </div>
+          <div class="preview-container" id="profilePreview" style="display: none;">
+            <img id="profileImage" src="" alt="Profile">
+            <button type="button" class="remove-image" data-target="profile"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="profileError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Driver License (Front) <span class="required">*</span></label>
+          <div class="upload-zone" id="licenseFrontUpload">
+            <i class="fas fa-id-card"></i>
+            <p>Tap to upload license front</p>
+            <span>JPG, PNG, WEBP (max 10MB)</span>
+            <input type="file" id="licenseFrontInput" accept="image/*">
+          </div>
+          <div class="preview-container" id="licenseFrontPreview" style="display: none;">
+            <img id="licenseFrontImage" src="" alt="License Front">
+            <button type="button" class="remove-image" data-target="licenseFront"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="licenseFrontError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Ghana Card <span class="required">*</span></label>
+          <div class="upload-zone" id="ghanaCardUpload">
+            <i class="fas fa-id-badge"></i>
+            <p>Tap to upload Ghana Card</p>
+            <span>JPG, PNG, WEBP (max 10MB)</span>
+            <input type="file" id="ghanaCardInput" accept="image/*">
+          </div>
+          <div class="preview-container" id="ghanaCardPreview" style="display: none;">
+            <img id="ghanaCardImage" src="" alt="Ghana Card">
+            <button type="button" class="remove-image" data-target="ghanaCard"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="ghanaCardError"></div>
+        </div>
+
+        <div class="step-navigation">
+          <button class="back-btn-step" data-step="2"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="next-btn" id="step3Next">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 4: Vehicle Information -->
+      <div class="step-content" data-step="4">
+        <div class="step-header">
+          <h2>Vehicle Information</h2>
+          <p>Tell us about your vehicle</p>
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle Manufacturer <span class="required">*</span></label>
+          <select id="vehicleManufacturer">
+            <option value="">Select manufacturer</option>
+            <option value="honda">Honda</option>
+            <option value="yamaha">Yamaha</option>
+            <option value="bajaj">Bajaj</option>
+            <option value="toyota">Toyota</option>
+            <option value="hyundai">Hyundai</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="error-message" id="manufacturerError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle Model <span class="required">*</span></label>
+          <input type="text" id="vehicleModel" placeholder="e.g., Corolla, Vitz, C70">
+          <div class="error-message" id="modelError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle Year <span class="required">*</span></label>
+          <select id="vehicleYear">
+            <option value="">Select year</option>
+          </select>
+          <div class="error-message" id="yearError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Licence Plate Number <span class="required">*</span></label>
+          <input type="text" id="plateNumber" placeholder="e.g., GW 1234-25">
+          <div class="error-message" id="plateError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Vehicle Colour <span class="required">*</span></label>
+          <input type="text" id="vehicleColor" placeholder="e.g., Red, Blue, Black">
+          <div class="error-message" id="colorError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Proof of Insurance <span class="required">*</span></label>
+          <div class="upload-zone" id="insuranceUpload">
+            <i class="fas fa-file-alt"></i>
+            <p>Tap to upload insurance</p>
+            <span>JPG, PNG, PDF (max 10MB)</span>
+            <input type="file" id="insuranceInput" accept="image/*,.pdf">
+          </div>
+          <div class="preview-container" id="insurancePreview" style="display: none;">
+            <img id="insuranceImage" src="" alt="Insurance">
+            <button type="button" class="remove-image" data-target="insurance"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="insuranceError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Roadworthiness Sticker <span class="required">*</span></label>
+          <div class="upload-zone" id="roadworthyUpload">
+            <i class="fas fa-check-circle"></i>
+            <p>Tap to upload roadworthiness</p>
+            <span>JPG, PNG, PDF (max 10MB)</span>
+            <input type="file" id="roadworthyInput" accept="image/*,.pdf">
+          </div>
+          <div class="preview-container" id="roadworthyPreview" style="display: none;">
+            <img id="roadworthyImage" src="" alt="Roadworthiness">
+            <button type="button" class="remove-image" data-target="roadworthy"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="roadworthyError"></div>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>VIT Sticker <span class="required">*</span></label>
+          <div class="upload-zone" id="vitUpload">
+            <i class="fas fa-stamp"></i>
+            <p>Tap to upload VIT sticker</p>
+            <span>JPG, PNG, PDF (max 10MB)</span>
+            <input type="file" id="vitInput" accept="image/*,.pdf">
+          </div>
+          <div class="preview-container" id="vitPreview" style="display: none;">
+            <img id="vitImage" src="" alt="VIT Sticker">
+            <button type="button" class="remove-image" data-target="vit"><i class="fas fa-times-circle"></i></button>
+          </div>
+          <div class="error-message" id="vitError"></div>
+        </div>
+
+        <div class="step-navigation">
+          <button class="back-btn-step" data-step="3"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="next-btn" id="step4Next">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 5: Payment Details & Submit -->
+      <div class="step-content" data-step="5">
+        <div class="step-header">
+          <h2>Payment Details</h2>
+          <p>Set up your payment information</p>
+        </div>
+
+        <div class="form-group">
+          <label>Billing Type <span class="required">*</span></label>
+          <select id="billingType">
+            <option value="individual">Individual</option>
+            <option value="business">Business</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Money Account Name <span class="required">*</span></label>
+          <input type="text" id="momoName" placeholder="Full name on account">
+          <div class="error-message" id="momoNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Address <span class="required">*</span></label>
+          <input type="text" id="address" placeholder="Your residential address">
+          <div class="error-message" id="addressError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Money Number <span class="required">*</span></label>
+          <div class="phone-input-wrapper">
+            <div class="country-code">
+              <span>233</span>
+            </div>
+            <input type="tel" id="momoNumber" placeholder="541234567">
+          </div>
+          <div class="error-message" id="momoNumberError"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Money Network <span class="required">*</span></label>
+          <select id="momoNetwork">
+            <option value="">Select network</option>
+            <option value="mtn">MTN Mobile Money</option>
+            <option value="telecel">Telecel Cash</option>
+            <option value="airtel">AirtelTigo Money</option>
+          </select>
+          <div class="error-message" id="momoNetworkError"></div>
+        </div>
+
+        <div class="terms-section">
+          <div class="checkbox-group">
+            <label class="checkbox-container">
+              <input type="checkbox" id="termsCheckbox">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">I agree to the <a href="#" id="termsLink">PHAME Rider Terms and Conditions</a></span>
+            </label>
+            <div class="error-message" id="termsError"></div>
+          </div>
+          <div class="checkbox-group">
+            <label class="checkbox-container">
+              <input type="checkbox" id="privacyCheckbox">
+              <span class="checkmark"></span>
+              <span class="checkbox-text">I agree to the <a href="#" id="privacyLink">PHAME Privacy Policy</a></span>
+            </label>
+            <div class="error-message" id="privacyError"></div>
+          </div>
+        </div>
+
+        <div class="step-navigation">
+          <button class="back-btn-step" data-step="4"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="submit-btn" id="submitApplication">Submit Application</button>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="success-state" id="successState" style="display: none;">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2>🎉 Application Submitted</h2>
+        <p>Your rider application has been submitted successfully.</p>
+        <div class="application-info">
+          <div class="app-info-item">
+            <span class="label">Application ID</span>
+            <span class="value" id="appId">RID-2026-0001</span>
+          </div>
+          <div class="app-info-item">
+            <span class="label">Submission Date</span>
+            <span class="value" id="appDate">Today</span>
+          </div>
+          <div class="app-info-item">
+            <span class="label">Status</span>
+            <span class="value status-pending">Pending Review</span>
+          </div>
+          <div class="app-info-item">
+            <span class="label">Estimated Review</span>
+            <span class="value">24 - 72 Hours</span>
+          </div>
+        </div>
+        <div class="review-timeline">
+          <div class="timeline-item active">
+            <div class="timeline-dot"></div>
+            <span>Application Submitted</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span>Document Verification</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span>Vehicle Verification</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span>Admin Approval</span>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span>Ready To Ride</span>
+          </div>
+        </div>
+        <div class="security-features">
+          <div class="security-item"><i class="fas fa-lock"></i> Secure Uploads</div>
+          <div class="security-item"><i class="fas fa-shield-alt"></i> Encrypted Storage</div>
+          <div class="security-item"><i class="fas fa-id-card"></i> Identity Verification</div>
+          <div class="security-item"><i class="fas fa-check-circle"></i> Manual Review</div>
+        </div>
+        <button class="dashboard-btn" id="dashboardBtn">Go to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="rider-register.js"></script>
+</body>
+</html>

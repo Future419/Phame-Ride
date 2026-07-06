@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Delivery Completed</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="delivery-complete.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Success Section -->
+    <div class="success-section">
+      <div class="check-animation">
+        <div class="check-circle">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="confetti-container" id="confettiContainer"></div>
+      </div>
+      <h1>📦 Your parcel was delivered successfully</h1>
+      <p>Thank you for using PHAME Send.</p>
+      <span class="completion-time" id="completionTime">Today, 2:45 PM</span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-container">
+      <!-- Delivery Saved Confirmation -->
+      <div class="saved-banner">
+        <i class="fas fa-check-circle"></i>
+        <span>Delivery saved to history</span>
+      </div>
+
+      <!-- Delivery Summary Card -->
+      <div class="summary-card">
+        <h3>Delivery Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Delivery ID</span>
+            <span class="value" id="deliveryId">PHD-2026-000001</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Date & Time</span>
+            <span class="value" id="deliveryDateTime">Today, 2:45 PM</span>
+          </div>
+        </div>
+        <div class="delivery-route">
+          <div class="route-point">
+            <i class="fas fa-circle pickup-dot"></i>
+            <span id="pickupAddress">Bechem Market</span>
+          </div>
+          <div class="route-line"></div>
+          <div class="route-point">
+            <i class="fas fa-map-marker-alt dest-dot"></i>
+            <span id="destAddress">Presbyterian Junction</span>
+          </div>
+        </div>
+        <div class="delivery-stats">
+          <div class="stat-item">
+            <i class="fas fa-road"></i>
+            <div>
+              <span class="stat-label">Distance</span>
+              <span class="stat-value" id="deliveryDistance">4.5 km</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <span class="stat-label">Duration</span>
+              <span class="stat-value" id="deliveryDuration">15 mins</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-truck"></i>
+            <div>
+              <span class="stat-label">Vehicle</span>
+              <span class="stat-value" id="deliveryVehicle">Okada</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Payment Section - Shows only the total fee -->
+      <div class="payment-section">
+        <div class="payment-header">
+          <span class="payment-label">TOTAL DELIVERY FEE</span>
+          <span class="payment-amount" id="totalFee">GH₵12.00</span>
+        </div>
+        <div class="payment-method-display">
+          <i class="fas fa-money-bill-wave" id="paymentIcon"></i>
+          <span>Payment Method: <strong id="paymentMethod">Cash</strong></span>
+        </div>
+      </div>
+
+      <!-- Fare Breakdown -->
+      <div class="fare-card">
+        <h3>Fare Breakdown</h3>
+        <div class="fare-breakdown">
+          <div class="fare-row">
+            <span>Base Fare</span>
+            <span id="baseFare">GH₵5.00</span>
+          </div>
+          <div class="fare-row">
+            <span>Distance Charge (4.5 km)</span>
+            <span id="distanceCharge">GH₵7.00</span>
+          </div>
+          <div class="fare-row" id="waitingRow" style="display: none;">
+            <span>Waiting Charge</span>
+            <span id="waitingCharge">GH₵0.00</span>
+          </div>
+          <div class="fare-row" id="discountRow" style="display: none;">
+            <span>Discount</span>
+            <span id="discountAmount" class="discount">-GH₵0.00</span>
+          </div>
+          <div class="fare-row total">
+            <span>Total</span>
+            <span id="totalFare">GH₵12.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Status -->
+      <div class="status-card">
+        <div class="status-badge delivered">
+          <i class="fas fa-check-circle"></i>
+          <span>✔ Delivered Successfully</span>
+        </div>
+        <p class="status-time" id="deliveryCompleteTime">Completed: Today, 2:45 PM</p>
+      </div>
+
+      <!-- Rider Information -->
+      <div class="rider-card">
+        <h3>Rider Information</h3>
+        <div class="rider-info">
+          <div class="rider-avatar">
+            <img id="riderAvatar" src="" alt="Rider">
+            <span class="verified-badge"><i class="fas fa-check-circle"></i></span>
+          </div>
+          <div class="rider-details">
+            <h4 id="riderName">Kwame Ansah</h4>
+            <div class="rider-meta">
+              <span class="vehicle-type"><i class="fas fa-truck"></i> <span id="riderVehicle">Okada</span></span>
+              <span class="vehicle-number" id="riderVehicleNumber">GW 1234-25</span>
+            </div>
+            <div class="rider-rating">
+              <i class="fas fa-star"></i>
+              <span id="riderRating">4.9</span>
+              <span class="rider-phone"><i class="fas fa-phone-alt"></i> <span id="riderPhone">+233 50 123 4567</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rating Section -->
+      <div class="rating-card">
+        <h3>How was your delivery experience?</h3>
+        <div class="stars-container" id="starsContainer">
+          <i class="far fa-star" data-rating="1"></i>
+          <i class="far fa-star" data-rating="2"></i>
+          <i class="far fa-star" data-rating="3"></i>
+          <i class="far fa-star" data-rating="4"></i>
+          <i class="far fa-star" data-rating="5"></i>
+        </div>
+        <div class="review-input">
+          <textarea id="reviewText" placeholder="Tell us about your experience..." rows="3"></textarea>
+        </div>
+        <div class="rating-actions">
+          <button class="submit-rating-btn" id="submitRatingBtn">Submit Review</button>
+          <button class="report-btn" id="reportBtn">Report Issue</button>
+        </div>
+      </div>
+
+      <!-- Digital Receipt -->
+      <div class="receipt-card">
+        <h3>Digital Receipt</h3>
+        <div class="receipt-preview" id="receiptPreview">
+          <div class="receipt-row"><span>Receipt #</span><span id="receiptNumber">RCP-2026-0001</span></div>
+          <div class="receipt-row"><span>Delivery ID</span><span id="receiptDeliveryId">—</span></div>
+          <div class="receipt-row"><span>Date</span><span id="receiptDate">—</span></div>
+          <div class="receipt-row"><span>Pickup</span><span id="receiptPickup">—</span></div>
+          <div class="receipt-row"><span>Delivery Location</span><span id="receiptDest">—</span></div>
+          <div class="receipt-row"><span>Payment Method</span><span id="receiptPayment">—</span></div>
+          <div class="receipt-row receipt-total"><span>Total Fee</span><span id="receiptTotal">—</span></div>
+        </div>
+        <div class="receipt-actions">
+          <button class="receipt-btn" id="viewReceiptBtn"><i class="fas fa-receipt"></i> View</button>
+          <button class="receipt-btn" id="downloadReceiptBtn"><i class="fas fa-download"></i> Download</button>
+          <button class="receipt-btn" id="shareReceiptBtn"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-card" id="dashboardBtn">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="action-card" id="deliveryHistoryBtn">
+          <i class="fas fa-history"></i>
+          <span>Delivery History</span>
+        </button>
+        <button class="action-card" id="bookRideBtn">
+          <i class="fas fa-motorcycle"></i>
+          <span>Book Ride</span>
+        </button>
+        <button class="action-card" id="sendParcelBtn">
+          <i class="fas fa-box"></i>
+          <span>Send Parcel</span>
+        </button>
+      </div>
+
+      <!-- Promotional Banner -->
+      <div class="promo-banner">
+        <i class="fas fa-rocket"></i>
+        <div>
+          <h4>Need another delivery?</h4>
+          <p>Send parcels quickly with PHAME Send.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="report-modal" id="reportModal">
+      <div class="report-content">
+        <h3>Report Delivery Issue</h3>
+        <p>Select a reason</p>
+        <div class="report-reasons">
+          <button class="report-reason" data-reason="parcel_damage">Parcel Damage</button>
+          <button class="report-reason" data-reason="wrong_delivery">Wrong Delivery</button>
+          <button class="report-reason" data-reason="delay">Delay</button>
+          <button class="report-reason" data-reason="rider_behaviour">Rider Behaviour</button>
+          <button class="report-reason" data-reason="other">Other</button>
+        </div>
+        <textarea id="reportDetails" placeholder="Additional details"></textarea>
+        <div class="report-actions">
+          <button class="submit-report" id="submitReportBtn">Submit</button>
+          <button class="cancel-report" id="cancelReportBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="receipt-modal" id="receiptModal">
+      <div class="receipt-modal-content">
+        <div class="modal-header">
+          <h3>Receipt</h3>
+          <button class="close-receipt" id="closeReceiptModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="receipt-body" id="receiptBody">
+          <!-- Receipt content -->
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn download-btn" id="downloadReceiptFromModal"><i class="fas fa-download"></i> Download</button>
+          <button class="modal-btn share-btn" id="shareReceiptFromModal"><i class="fas fa-share-alt"></i> Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <script src="delivery-complete.js"></script>
+</body>
+</html>

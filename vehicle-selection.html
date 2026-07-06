@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Choose Vehicle</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Leaflet CSS for OpenStreetMap (fallback) - using Google Maps via API -->
+  <link rel="stylesheet" href="vehicle-selection.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Choose Vehicle</h1>
+      <button class="nav-support-btn" id="supportBtn">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <div class="content-container">
+      <!-- Trip Summary Card -->
+      <div class="trip-summary-card" id="tripSummaryCard">
+        <div class="trip-route">
+          <div class="trip-point">
+            <i class="fas fa-circle pickup-dot"></i>
+            <span id="pickupAddress">Loading pickup...</span>
+          </div>
+          <div class="trip-line"></div>
+          <div class="trip-point">
+            <i class="fas fa-map-marker-alt dest-dot"></i>
+            <span id="destAddress">Loading destination...</span>
+          </div>
+        </div>
+        <div class="trip-details">
+          <div class="detail-item">
+            <i class="fas fa-road"></i>
+            <span id="distanceText">—</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-clock"></i>
+            <span id="durationText">—</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span id="arrivalTime">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Vehicles Section -->
+      <div class="vehicles-section">
+        <div class="section-header">
+          <h3>Choose a Ride</h3>
+          <span class="vehicle-count" id="vehicleCount">0 vehicles</span>
+        </div>
+        <div class="vehicles-list" id="vehiclesList">
+          <!-- Vehicle cards will be dynamically injected here -->
+          <div class="loading-skeleton">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Section -->
+      <div class="payment-section">
+        <div class="section-header">
+          <h3>Payment Method</h3>
+        </div>
+        <div class="payment-options">
+          <div class="payment-option selected" data-payment="cash">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Cash</span>
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="payment-option" data-payment="mobile_money">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobile Money</span>
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Code Section -->
+      <div class="promo-section">
+        <div class="promo-input-wrapper">
+          <i class="fas fa-tag"></i>
+          <input type="text" id="promoCode" placeholder="Promo code">
+          <button id="applyPromoBtn" class="apply-btn">Apply</button>
+        </div>
+        <div id="promoMessage" class="promo-message"></div>
+      </div>
+
+      <!-- Safety Information -->
+      <div class="safety-info">
+        <div class="safety-item"><i class="fas fa-user-check"></i><span>Verified Riders</span></div>
+        <div class="safety-item"><i class="fas fa-map-marked-alt"></i><span>GPS Tracking</span></div>
+        <div class="safety-item"><i class="fas fa-phone-alt"></i><span>Emergency SOS</span></div>
+        <div class="safety-item"><i class="fas fa-share-alt"></i><span>Trip Sharing</span></div>
+      </div>
+    </div>
+
+    <!-- Sticky Request Button -->
+    <div class="request-button-container">
+      <button class="request-btn" id="requestBtn" disabled>
+        <span class="request-text">Request Ride</span>
+        <span class="request-fare" id="requestFare">—</span>
+      </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry" async defer></script>
+  <script src="vehicle-selection.js"></script>
+</body>
+</html>

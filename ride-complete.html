@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Trip Completed</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="ride-complete.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Success Animation Section -->
+    <div class="success-section">
+      <div class="check-animation">
+        <div class="check-circle">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="confetti" id="confetti"></div>
+      </div>
+      <h1>Trip Completed Successfully</h1>
+      <p>Thank you for riding with PHAME.</p>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <div class="content-container">
+      <!-- Trip Summary Card -->
+      <div class="summary-card">
+        <h3>Trip Summary</h3>
+        <div class="trip-route">
+          <div class="trip-point">
+            <i class="fas fa-circle pickup-dot"></i>
+            <span id="pickupAddress">Loading pickup...</span>
+          </div>
+          <div class="trip-line"></div>
+          <div class="trip-point">
+            <i class="fas fa-map-marker-alt dest-dot"></i>
+            <span id="destAddress">Loading destination...</span>
+          </div>
+        </div>
+        <div class="trip-stats">
+          <div class="stat-item">
+            <i class="fas fa-road"></i>
+            <div>
+              <span class="stat-label">Distance</span>
+              <span class="stat-value" id="tripDistance">2.4 km</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <span class="stat-label">Duration</span>
+              <span class="stat-value" id="tripDuration">7 mins</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-calendar-alt"></i>
+            <div>
+              <span class="stat-label">Date & Time</span>
+              <span class="stat-value" id="tripDateTime">Today, 2:30 PM</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-qrcode"></i>
+            <div>
+              <span class="stat-label">Ride ID</span>
+              <span class="stat-value" id="rideId">PHM-2026-000123</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fare Summary Card -->
+      <div class="fare-card">
+        <h3>Fare Summary</h3>
+        <div class="fare-breakdown">
+          <div class="fare-row">
+            <span>Base Fare</span>
+            <span id="baseFare">GH₵5.00</span>
+          </div>
+          <div class="fare-row">
+            <span>Distance Charge (2.4 km)</span>
+            <span id="distanceCharge">GH₵6.00</span>
+          </div>
+          <div class="fare-row" id="additionalRow" style="display: none;">
+            <span>Additional Charges</span>
+            <span id="additionalCharge">GH₵0.00</span>
+          </div>
+          <div class="fare-row" id="discountRow" style="display: none;">
+            <span>Discount</span>
+            <span id="discountAmount" class="discount">-GH₵0.00</span>
+          </div>
+          <div class="fare-row total">
+            <span>Total Fare</span>
+            <span id="totalFare">GH₵11.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Information Card -->
+      <div class="payment-card">
+        <h3>Payment Information</h3>
+        <div class="payment-info">
+          <div class="payment-method">
+            <i class="fas fa-money-bill-wave" id="paymentIcon"></i>
+            <span id="paymentMethod">Cash</span>
+          </div>
+          <div class="payment-status paid" id="paymentStatus">
+            <i class="fas fa-check-circle"></i>
+            <span>Paid</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rider Information Card -->
+      <div class="rider-card">
+        <h3>Rider Information</h3>
+        <div class="rider-info">
+          <div class="rider-avatar">
+            <img id="riderAvatar" src="" alt="Rider">
+            <span class="verified-badge"><i class="fas fa-check-circle"></i></span>
+          </div>
+          <div class="rider-details">
+            <h4 id="riderName">Kwame Ansah</h4>
+            <div class="rider-meta">
+              <span class="vehicle-type"><i class="fas fa-motorcycle"></i> <span id="vehicleType">Okada</span></span>
+              <span class="vehicle-number" id="vehicleNumber">GW 1234-25</span>
+            </div>
+            <div class="rider-rating">
+              <i class="fas fa-star"></i>
+              <span id="riderRating">4.9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rating Section -->
+      <div class="rating-card">
+        <h3>Rate Your Rider</h3>
+        <div class="stars-container" id="starsContainer">
+          <i class="far fa-star" data-rating="1"></i>
+          <i class="far fa-star" data-rating="2"></i>
+          <i class="far fa-star" data-rating="3"></i>
+          <i class="far fa-star" data-rating="4"></i>
+          <i class="far fa-star" data-rating="5"></i>
+        </div>
+        <div class="review-input">
+          <textarea id="reviewText" placeholder="Tell us about your experience..." rows="3"></textarea>
+        </div>
+        <div class="report-link">
+          <a href="#" id="reportLink">Report an Issue</a>
+        </div>
+        <button class="submit-rating-btn" id="submitRatingBtn">Submit Rating</button>
+      </div>
+
+      <!-- Receipt Section -->
+      <div class="receipt-card">
+        <h3>Receipt</h3>
+        <button class="view-receipt-btn" id="viewReceiptBtn">
+          <i class="fas fa-receipt"></i> View Receipt
+        </button>
+        <div class="receipt-actions" id="receiptActions" style="display: none;">
+          <button class="download-pdf-btn"><i class="fas fa-download"></i> Download PDF</button>
+          <button class="share-receipt-btn"><i class="fas fa-share-alt"></i> Share Receipt</button>
+        </div>
+      </div>
+
+      <!-- Safety Follow-up -->
+      <div class="safety-followup">
+        <p>Did you feel safe during this trip?</p>
+        <div class="safety-buttons">
+          <button class="safety-yes" id="safetyYesBtn">
+            <i class="fas fa-smile"></i> Yes
+          </button>
+          <button class="safety-no" id="safetyNoBtn">
+            <i class="fas fa-frown"></i> No
+          </button>
+        </div>
+        <div id="safetyFeedback" class="safety-feedback" style="display: none;">
+          <textarea placeholder="Please tell us what made you feel unsafe..." rows="3"></textarea>
+          <button class="submit-feedback-btn">Submit Feedback</button>
+        </div>
+      </div>
+
+      <!-- Loyalty Placeholder -->
+      <div class="loyalty-card">
+        <i class="fas fa-gem"></i>
+        <div>
+          <h4>PHAME Rewards Coming Soon</h4>
+          <p>Earn points on every ride and redeem exciting offers!</p>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <button class="action-btn dashboard-btn" id="dashboardBtn">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="action-btn history-btn" id="historyBtn">
+          <i class="fas fa-clock"></i>
+          <span>Ride History</span>
+        </button>
+        <button class="action-btn send-btn" id="sendBtn">
+          <i class="fas fa-box"></i>
+          <span>Send Parcel</span>
+        </button>
+        <button class="action-btn safety-btn" id="safetyCenterBtn">
+          <i class="fas fa-shield-alt"></i>
+          <span>Safety Center</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="receipt-modal" id="receiptModal">
+      <div class="receipt-modal-content">
+        <div class="modal-header">
+          <h3>Ride Receipt</h3>
+          <button class="close-receipt" id="closeReceiptBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="receipt-details" id="receiptDetails">
+          <!-- Receipt content injected here -->
+        </div>
+        <div class="modal-footer">
+          <button class="print-receipt-btn"><i class="fas fa-print"></i> Print</button>
+          <button class="close-receipt-footer">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="report-modal" id="reportModal">
+      <div class="report-modal-content">
+        <h3>Report an Issue</h3>
+        <p>Please select a reason for reporting this rider</p>
+        <div class="report-reasons">
+          <button class="report-reason" data-reason="dangerous_riding">Dangerous Riding</button>
+          <button class="report-reason" data-reason="rude_behavior">Rude Behavior</button>
+          <button class="report-reason" data-reason="harassment">Harassment</button>
+          <button class="report-reason" data-reason="overcharging">Overcharging</button>
+          <button class="report-reason" data-reason="vehicle_issue">Vehicle Issue</button>
+          <button class="report-reason" data-reason="other">Other</button>
+        </div>
+        <textarea id="reportDetails" placeholder="Additional details (optional)"></textarea>
+        <div class="report-actions">
+          <button class="submit-report" id="submitReportBtn">Submit Report</button>
+          <button class="cancel-report" id="cancelReportBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+  <script src="ride-complete.js"></script>
+</body>
+</html>

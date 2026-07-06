@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>PHAME | Select Route</title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="ride-route.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Full Screen Google Map Container -->
+    <div id="map"></div>
+
+    <!-- Top Navigation Bar -->
+    <div class="top-navbar">
+      <button class="nav-back-btn" id="backBtn">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1 class="nav-title">Select Route</h1>
+      <button class="nav-fav-btn" id="favBtn">
+        <i class="fas fa-heart"></i>
+      </button>
+    </div>
+
+    <!-- Floating Bottom Sheet (Draggable) -->
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="sheet-handle"></div>
+      
+      <div class="sheet-content">
+        <!-- Pickup Location -->
+        <div class="location-row pickup-row">
+          <div class="location-icon pickup-dot"></div>
+          <div class="location-input-wrapper">
+            <label class="location-label">Pickup Location</label>
+            <input type="text" id="pickupInput" placeholder="Current Location" class="location-input" readonly>
+          </div>
+          <button class="location-edit-btn" id="editPickupBtn">
+            <i class="fas fa-pen"></i>
+          </button>
+        </div>
+
+        <!-- Destination Field with Autocomplete -->
+        <div class="location-row destination-row">
+          <div class="location-icon dest-dot"></div>
+          <div class="location-input-wrapper">
+            <label class="location-label">Destination</label>
+            <input type="text" id="destinationInput" placeholder="Where are you going?" class="location-input" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Recent & Saved Locations Section -->
+        <div class="locations-section" id="locationsSection">
+          <div class="section-title">
+            <i class="fas fa-clock"></i>
+            <span>Recent Destinations</span>
+          </div>
+          <div class="recent-list" id="recentList">
+            <div class="recent-item" data-lat="5.6037" data-lng="-0.1870" data-name="Bechem Market">
+              <i class="fas fa-history"></i>
+              <span>Bechem Market</span>
+            </div>
+            <div class="recent-item" data-lat="5.6200" data-lng="-0.1700" data-name="Presbyterian Junction">
+              <i class="fas fa-history"></i>
+              <span>Presbyterian Junction</span>
+            </div>
+            <div class="recent-item" data-lat="5.5900" data-lng="-0.1950" data-name="Ahafo Regional Hospital">
+              <i class="fas fa-history"></i>
+              <span>Ahafo Regional Hospital</span>
+            </div>
+          </div>
+
+          <div class="section-title saved-title">
+            <i class="fas fa-bookmark"></i>
+            <span>Saved Locations</span>
+          </div>
+          <div class="saved-list" id="savedList">
+            <div class="saved-item" data-type="home">
+              <i class="fas fa-home"></i>
+              <div>
+                <strong>Home</strong>
+                <span>East Legon, Accra</span>
+              </div>
+            </div>
+            <div class="saved-item" data-type="work">
+              <i class="fas fa-briefcase"></i>
+              <div>
+                <strong>Work</strong>
+                <span>Ridge, Accra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Route Preview (Shows after destination selected) -->
+        <div class="route-preview" id="routePreview" style="display: none;">
+          <div class="route-info">
+            <div class="route-stops">
+              <div class="stop pickup-stop">
+                <i class="fas fa-circle"></i>
+                <span id="pickupAddress">Current Location</span>
+              </div>
+              <div class="stop-line"></div>
+              <div class="stop dest-stop">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="destAddress">Destination</span>
+              </div>
+            </div>
+            <div class="route-details">
+              <div class="detail-item">
+                <i class="fas fa-road"></i>
+                <span id="distanceText">—</span>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-clock"></i>
+                <span id="durationText">—</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Fare Preview -->
+          <div class="fare-preview">
+            <div class="fare-label">Estimated Fare</div>
+            <div class="fare-amount" id="fareAmount">GH₵ —</div>
+            <div class="fare-note">Final fare depends on vehicle type</div>
+          </div>
+        </div>
+
+        <!-- Confirm Button -->
+        <button class="confirm-btn" id="confirmBtn" disabled>
+          Confirm Destination
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <!-- Google Maps API (Replace YOUR_API_KEY with actual key) -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places,geometry&callback=initMap" async defer></script>
+  <script src="ride-route.js"></script>
+</body>
+</html>
